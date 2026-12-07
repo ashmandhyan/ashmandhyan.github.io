@@ -222,20 +222,26 @@ a{color:inherit}
 .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;pointer-events:none}
 .msg div{background:#191530;color:var(--yel);border-radius:8px;padding:12px 16px;font-size:clamp(10px,1.6vw,13px);line-height:1.7}
 .msg a{pointer-events:auto;color:#fff}
+.routes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.routes button{font-family:"Press Start 2P",monospace;font-size:10px;min-height:44px;padding:0 14px;border:2px solid #000;border-radius:8px;background:#2a2450;color:#f3f0ff;cursor:pointer;box-shadow:3px 3px 0 #000}
+.routes button:hover{background:#3a335e}
+.routes button[aria-pressed="true"]{background:var(--yel);color:#191530}
+.routes button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .howto{margin-top:16px;color:#bdb7dc;font-size:15px}
 </style>
 <section class="band bonus" id="bonus">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="px">Bonus level</h2>
-      <p>Manila traffic, but make it a game. Jump the cones, potholes and jeepneys. Your best run is saved in this browser.</p>
+      <p>Pick a country and ride it. Jump whatever the road throws at you, from Manila jeepneys to Ladakh yaks and Sydney kangaroos. Your best run in each country is saved in this browser.</p>
     </div>
+    <div class="routes" id="routes" role="group" aria-label="Pick a country to ride"></div>
     <div class="screen" id="screen" tabindex="0" role="application" aria-label="Motorbike runner game. Press space or tap to jump.">
       <canvas id="game" width="320" height="110"></canvas>
       <div class="hud px"><span id="km">KM 0.0</span><span id="best">BEST 0.0</span></div>
       <div class="msg px" id="msg"><div>TAP OR PRESS SPACE TO RIDE</div></div>
     </div>
-    <p class="howto">Tap the screen, press space or the up arrow to jump. Speed picks up the further you ride.</p>
+    <p class="howto">Choose a country above, then tap the screen, press space or the up arrow to jump. Speed picks up the further you ride.</p>
   </div>
 </section>
 
@@ -383,8 +389,6 @@ a{color:inherit}
     const cv = document.getElementById('game'), cx = cv.getContext('2d');
     const W = cv.width, H = cv.height, GY = 96;
     const kmEl = document.getElementById('km'), bestEl = document.getElementById('best'), msg = document.getElementById('msg'), scr = document.getElementById('screen');
-    let best = 0; try { best = parseFloat(localStorage.getItem('ash-runner-best')) || 0; } catch (e) {}
-    bestEl.textContent = 'BEST ' + best.toFixed(1);
     const pal = { K:'#1b1720', S:'#b9825b', A:'#111018', M:'#d8b45a', B:'#2a1f1a', V:'#9aa0ab', W:'#2b2e3a', T:'#a8743f', G:'#c9ccd4', D:'#2b2b35', O:'#191530', Y:'#ffe27a', H:'#8a8f9c' };
     const rider = [
       '........KKKK............',
@@ -409,25 +413,88 @@ a{color:inherit}
     const sprite = (map, x, y) => { map.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const c = pal[row[i]]; if (c) { cx.fillStyle = c; cx.fillRect(x + i, y + j, 1, 1); } } }); };
     const P = { x: 26, y: GY - 18, vy: 0, w: 22, h: 18 };
     let obs = [], dist = 0, speed = 1.7, state = 'idle', gap = 90, t = 0, last = 0;
-    const kinds = [
-      { w: 6, h: 9, draw: (o) => { cx.fillStyle = '#ff5a36'; cx.fillRect(o.x + 2, GY - 9, 2, 2); cx.fillRect(o.x + 1, GY - 7, 4, 3); cx.fillStyle = '#fff'; cx.fillRect(o.x + 1, GY - 5, 4, 1); cx.fillStyle = '#ff5a36'; cx.fillRect(o.x, GY - 4, 6, 3); cx.fillStyle = '#191530'; cx.fillRect(o.x - 1, GY - 1, 8, 1); } },
-      { w: 12, h: 3, draw: (o) => { cx.fillStyle = '#191530'; cx.fillRect(o.x, GY - 1, 12, 2); cx.fillStyle = '#3a335e'; cx.fillRect(o.x + 2, GY - 2, 8, 1); } },
-      { w: 22, h: 14, draw: (o) => { const x = o.x, y = GY - 14; cx.fillStyle = '#191530'; cx.fillRect(x, y, 22, 12); cx.fillStyle = '#33d6a6'; cx.fillRect(x + 1, y + 1, 20, 10); cx.fillStyle = '#ffcf3f'; cx.fillRect(x + 1, y + 1, 20, 2); cx.fillStyle = '#5aa9ff'; for (let i = 0; i < 4; i++) cx.fillRect(x + 3 + i * 4, y + 4, 3, 3); cx.fillStyle = '#ff5a36'; cx.fillRect(x + 1, y + 8, 20, 1); cx.fillStyle = '#191530'; cx.fillRect(x + 3, y + 11, 4, 3); cx.fillRect(x + 15, y + 11, 4, 3); } }
+    const box = (c, x, y, w, h) => { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); };
+    /* pixel triangle: centred peak (tri) or leaning sail (sail, dir 1 = right edge vertical) */
+    const tri = (x, by, w, h, c) => { cx.fillStyle = c; for (let r = 0; r < h; r++) { const ww = Math.max(1, Math.round(w * (r + 1) / h)); cx.fillRect(Math.round(x + (w - ww) / 2), by - h + r, ww, 1); } };
+    const sail = (x, by, w, h, c, dir) => { cx.fillStyle = c; for (let r = 0; r < h; r++) { const ww = Math.max(1, Math.round(w * (r + 1) / h)); cx.fillRect(Math.round(dir > 0 ? x + w - ww : x), by - h + r, ww, 1); } };
+    /* repeat a scene element every `period` px, scrolling at parallax `par` */
+    const tile = (par, period, fn) => { const s = dist * par, off = s % period, k0 = Math.floor(s / period); for (let i = -1; i * period - off < W + period; i++) fn(i * period - off, k0 + i); };
+    /* a single landmark that drifts past and loops every `span` px */
+    const loop = (start, par, span) => ((start - dist * par) % span + span) % span - (span - W - 40);
+    const sky = (top, low) => { box(low, 0, 0, W, H); box(top, 0, 0, W, 24); };
+    const road = (c, dash) => { box(c, 0, GY, W, H - GY); cx.fillStyle = dash; const d = dist % 24; for (let x = -d; x < W; x += 24) cx.fillRect(Math.round(x), GY + 7, 10, 1); };
+
+    /* obstacles */
+    const cone = { w: 6, h: 9, draw: (o) => { box('#ff5a36', o.x + 2, GY - 9, 2, 2); box('#ff5a36', o.x + 1, GY - 7, 4, 3); box('#fff', o.x + 1, GY - 5, 4, 1); box('#ff5a36', o.x, GY - 4, 6, 3); box('#191530', o.x - 1, GY - 1, 8, 1); } };
+    const pothole = { w: 12, h: 3, draw: (o) => { box('#0d0a1c', o.x, GY - 1, 12, 2); box('#4a4270', o.x + 2, GY - 2, 8, 1); } };
+    const rock = { w: 9, h: 7, draw: (o) => { box('#191530', o.x, GY - 6, 9, 6); box('#191530', o.x + 2, GY - 7, 5, 1); box('#8a8f9c', o.x + 1, GY - 5, 7, 4); box('#c9ccd4', o.x + 2, GY - 5, 3, 1); } };
+    const vehicle = (w, h, body, roof, win, stripe) => ({ w, h, draw: (o) => {
+      const x = o.x, y = GY - h; box('#191530', x, y, w, h - 2); box(body, x + 1, y + 1, w - 2, h - 4); box(roof, x + 1, y + 1, w - 2, 2);
+      cx.fillStyle = win; for (let i = 3; i + 3 <= w - 3; i += 4) cx.fillRect(Math.round(x + i), y + 4, 3, 3);
+      box(stripe, x + 1, y + h - 6, w - 2, 1); box('#191530', x + 3, y + h - 3, 4, 3); box('#191530', x + w - 7, y + h - 3, 4, 3); } });
+    const yak = { w: 15, h: 11, draw: (o) => {
+      const x = o.x; box('#2a1d16', x + 3, GY - 9, 12, 6); box('#4a3326', x + 4, GY - 4, 10, 1); box('#2a1d16', x, GY - 11, 5, 5);
+      box('#f3f0ff', x - 1, GY - 12, 2, 1); box('#f3f0ff', x + 4, GY - 12, 2, 1); box('#e8d5b0', x + 1, GY - 8, 1, 1);
+      cx.fillStyle = '#2a1d16'; [4, 6, 11, 13].forEach(l => cx.fillRect(Math.round(x + l), GY - 3, 1, 3)); box('#4a3326', x + 14, GY - 8, 1, 4); } };
+    const roo = { w: 9, h: 15, draw: (o) => {
+      const x = o.x, c = '#b9825b', d = '#8a5a3a'; box(c, x + 1, GY - 15, 3, 3); box(d, x + 2, GY - 17, 1, 2); box(c, x + 3, GY - 12, 4, 7);
+      box('#e8d5b0', x + 3, GY - 10, 2, 4); box(c, x + 2, GY - 6, 5, 3); box(d, x + 1, GY - 3, 6, 2); box(c, x + 7, GY - 6, 2, 2); box(c, x + 8, GY - 4, 1, 3); box('#191530', x + 1, GY - 14, 1, 1); } };
+
+    /* scenery, one per country */
+    const routes = [
+      { id: 'manila', name: 'MANILA', road: ['#191530', '#ffcf3f'], obs: [cone, pothole, vehicle(22, 14, '#33d6a6', '#ffcf3f', '#5aa9ff', '#ff5a36')], scene: () => {
+        sky('#ff9a3c', '#ffb347'); box('#ffe27a', 250, 14, 14, 14);
+        cx.fillStyle = '#c65a2e'; tile(.25, 64, (bx) => { cx.fillRect(bx + 4, 52, 10, 44); cx.fillRect(bx + 18, 42, 8, 54); cx.fillRect(bx + 30, 60, 12, 36); cx.fillRect(bx + 46, 48, 9, 48); }); } },
+      { id: 'tokyo', name: 'TOKYO', road: ['#191530', '#ff7ad9'], obs: [cone, pothole, vehicle(20, 13, '#2e9a6a', '#f3f0ff', '#5aa9ff', '#ffcf3f')], scene: () => {
+        sky('#1d1640', '#2c2160'); box('#f3f0ff', 41, 9, 7, 9); box('#f3f0ff', 40, 10, 9, 7); box('#d9d4ee', 42, 12, 2, 2); box('#d9d4ee', 45, 15, 2, 1);
+        const tx = loop(230, .08, 420); tri(tx, GY, 24, 62, '#ff5a36'); box('#f3f0ff', tx + 7, GY - 30, 10, 2); box('#f3f0ff', tx + 9, GY - 46, 6, 2); box('#ff5a36', tx + 11, GY - 70, 2, 9);
+        tile(.3, 48, (bx, k) => { const h = 30 + (k * 13 % 4) * 8, w = 20 + (k * 7 % 3) * 4, x = bx + 2;
+          box('#120e2a', x, GY - h, w, h); for (let wy = GY - h + 3; wy < GY - 3; wy += 4) for (let wx = x + 2; wx < x + w - 2; wx += 4) { const s = (k * 31 + wy * 7 + wx * 3) % 9; if (s < 3) box(s ? '#ffe27a' : '#ff7ad9', wx, wy, 2, 2); } }); } },
+      { id: 'ladakh', name: 'LADAKH', road: ['#7a6048', '#e8d5b0'], obs: [rock, pothole, yak], scene: () => {
+        sky('#4aa8f0', '#8fd2ff'); box('#fffbe8', 260, 12, 10, 10);
+        tile(.06, 120, (bx) => { tri(bx, 80, 110, 50, '#7d72a8'); tri(bx + 40, 46, 30, 16, '#f3f0ff'); });
+        tile(.2, 90, (bx) => tri(bx, GY, 96, 26, '#c89a62'));
+        const fl = ['#5aa9ff', '#f3f0ff', '#ff5a36', '#33d6a6', '#ffcf3f'];
+        tile(.45, 150, (bx) => { box('#4a3326', bx, 46, 1, 50); box('#4a3326', bx + 70, 46, 1, 50); for (let i = 0; i < 12; i++) { const sx = bx + 3 + i * 5.6, sy = 47 + Math.round(Math.sin(i / 11 * Math.PI) * 6); box(fl[i % 5], sx, sy, 3, 3); } }); } },
+      { id: 'barcelona', name: 'BARCELONA', road: ['#3a335e', '#f3f0ff'], obs: [cone, pothole, vehicle(20, 12, '#191530', '#191530', '#5aa9ff', '#ffcf3f')], scene: () => {
+        sky('#5aa9ff', '#8fd2ff'); box('#ffe27a', 40, 12, 12, 12); box('#2f7fd6', 0, 70, W, GY - 70); tile(.5, 40, (bx) => box('#bfe6ff', bx + 6, 76, 6, 1));
+        const sx = loop(200, .1, 380); [[0, 44], [7, 54], [15, 56], [23, 46]].forEach(([dx, h]) => { box('#d9a066', sx + dx, GY - h, 5, h); tri(sx + dx - 1, GY - h, 7, 8, '#c48a50'); box('#8a5a3a', sx + dx + 2, GY - h + 12, 1, 2); box('#8a5a3a', sx + dx + 2, GY - h + 20, 1, 2); });
+        tile(.3, 80, (bx, k) => { const h = 26 + (k % 3) * 5; box(k % 2 ? '#f0c08a' : '#e8a46a', bx, GY - h, 26, h); cx.fillStyle = '#8a5a3a'; for (let wy = GY - h + 4; wy < GY - 4; wy += 6) for (let wx = bx + 3; wx < bx + 23; wx += 6) cx.fillRect(Math.round(wx), wy, 3, 3);
+          box('#8a5a3a', bx + 48, GY - 26, 2, 26); box('#2e8a4a', bx + 41, GY - 28, 16, 2); box('#2e8a4a', bx + 44, GY - 30, 10, 2); box('#2e8a4a', bx + 40, GY - 26, 3, 2); box('#2e8a4a', bx + 55, GY - 26, 3, 2); }); } },
+      { id: 'bigsur', name: 'BIG SUR', road: ['#2b2b35', '#ffcf3f'], obs: [rock, pothole, vehicle(26, 15, '#f3f0ff', '#c9ccd4', '#5aa9ff', '#ff5a36')], scene: () => {
+        sky('#ff7a5a', '#ffad7a'); box('#ffe27a', 230, 52, 18, 14); box('#2f6fb0', 0, 66, W, GY - 66); tile(.5, 36, (bx) => box('#ffcf9a', bx + 4, 70, 8, 1));
+        tile(.15, 150, (bx) => { tri(bx, GY, 80, 42, '#6b5442'); tri(bx + 48, GY, 64, 30, '#7d6450'); });
+        const bx = loop(260, .3, 520); box('#e8e2d6', bx, 70, 92, 3); cx.fillStyle = '#e8e2d6';
+        for (let x = 0; x <= 92; x++) { const ay = 75 + Math.round(((x - 46) / 46) ** 2 * 21); cx.fillRect(Math.round(bx + x), ay, 1, 2); if (x % 8 === 0) cx.fillRect(Math.round(bx + x), 73, 1, ay - 73); }
+        tile(.55, 70, (tx) => { box('#6b3a22', tx + 5, GY - 14, 2, 14); tri(tx, GY - 10, 12, 30, '#2e5a3a'); }); } },
+      { id: 'sydney', name: 'SYDNEY', road: ['#3a335e', '#f3f0ff'], obs: [cone, roo, vehicle(26, 15, '#f3f0ff', '#2b6fd6', '#5aa9ff', '#2b6fd6')], scene: () => {
+        sky('#4ab8f0', '#8fdcff'); box('#ffe27a', 270, 10, 12, 12); box('#2b7fd0', 0, 74, W, GY - 74); tile(.5, 44, (bx) => box('#bfe6ff', bx + 10, 80, 8, 1));
+        const hb = loop(120, .12, 460); cx.fillStyle = '#5c6070';
+        for (let x = 0; x <= 150; x++) { const ay = 36 + Math.round(((x - 75) / 75) ** 2 * 36); cx.fillRect(Math.round(hb + x), ay, 1, 3); if (x % 10 === 0 && ay < 64) cx.fillRect(Math.round(hb + x), ay, 1, 64 - ay); }
+        box('#5c6070', hb, 64, 150, 3); box('#c9b48a', hb - 4, 56, 10, 18); box('#c9b48a', hb + 144, 56, 10, 18);
+        const ox = loop(300, .22, 480); box('#e8d5b0', ox, 72, 58, 4);
+        [[2, 16, 18, 1], [16, 14, 22, -1], [30, 14, 18, 1], [42, 12, 16, -1]].forEach(([dx, w, h, d]) => { sail(ox + dx, 72, w, h, '#f3f0ff', d); sail(ox + dx + (d > 0 ? w - 3 : 0), 72, 3, h - 2, '#c9ccd4', d); }); } }
     ];
+    let route = routes[0];
+    try { route = routes.find(r => r.id === localStorage.getItem('ash-runner-route')) || routes[0]; } catch (e) {}
+    const bestKey = (r) => r.id === 'manila' ? 'ash-runner-best' : 'ash-runner-best-' + r.id;
+    let best = 0;
+    const loadBest = () => { best = 0; try { best = parseFloat(localStorage.getItem(bestKey(route))) || 0; } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); };
+    const picker = document.getElementById('routes');
+    const drawPicker = () => { picker.innerHTML = routes.map(r => `<button type="button" class="px" data-r="${r.id}" aria-pressed="${r === route}">${esc(r.name)}</button>`).join(''); };
+    const idleMsg = () => { msg.innerHTML = '<div>RIDE ' + esc(route.name) + '<br>TAP OR PRESS SPACE TO START</div>'; msg.hidden = false; };
     const reset = () => { obs = []; dist = 0; speed = 1.7; gap = 90; P.y = GY - P.h; P.vy = 0; };
+    const pick = (id) => {
+      const r = routes.find(x => x.id === id); if (!r) return;
+      route = r; try { localStorage.setItem('ash-runner-route', r.id); } catch (e) {}
+      reset(); state = 'idle'; loadBest(); drawPicker(); idleMsg(); kmEl.textContent = 'KM 0.0';
+      scr.setAttribute('aria-label', 'Motorbike runner game, riding ' + r.name.toLowerCase() + '. Press space or tap to jump.');
+    };
+    picker.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.r); });
+    loadBest(); drawPicker(); idleMsg();
     const jump = () => {
       if (state === 'idle' || state === 'over') { reset(); state = 'run'; msg.hidden = true; return; }
       if (P.y >= GY - P.h - .5) P.vy = -4.3;
-    };
-    const bg = () => {
-      cx.fillStyle = '#ffb347'; cx.fillRect(0, 0, W, H);
-      cx.fillStyle = '#ff9a3c'; cx.fillRect(0, 0, W, 22);
-      cx.fillStyle = '#ffe27a'; cx.fillRect(250, 14, 14, 14);
-      const off = (dist * .25) % 64;
-      cx.fillStyle = '#c65a2e';
-      for (let i = -1; i < 7; i++) { const bx = i * 64 - off; cx.fillRect(bx + 4, 52, 10, 44); cx.fillRect(bx + 18, 42, 8, 54); cx.fillRect(bx + 30, 60, 12, 36); cx.fillRect(bx + 46, 48, 9, 48); }
-      cx.fillStyle = '#191530'; cx.fillRect(0, GY, W, H - GY);
-      cx.fillStyle = '#ffcf3f'; const d = (dist % 24); for (let x = -d; x < W; x += 24) cx.fillRect(x, GY + 7, 10, 1);
     };
     const frame = (now) => {
       const dt = Math.min(2.5, (now - (last || now)) / 16.67); last = now; t += dt;
@@ -435,21 +502,21 @@ a{color:inherit}
         dist += speed * dt; speed = Math.min(4.2, speed + .0012 * dt);
         P.vy += .26 * dt; P.y += P.vy * dt; if (P.y > GY - P.h) { P.y = GY - P.h; P.vy = 0; }
         gap -= speed * dt;
-        if (gap <= 0) { const pool = dist > 900 ? 3 : 2; const k = kinds[Math.floor(Math.random() * pool)]; obs.push({ x: W + 4, k }); gap = 70 + Math.random() * 90 + speed * 12; }
+        if (gap <= 0) { const pool = dist > 900 ? 3 : 2; const k = route.obs[Math.floor(Math.random() * pool)]; obs.push({ x: W + 4, k }); gap = 70 + Math.random() * 90 + speed * 12; }
         obs.forEach(o => { o.x -= speed * dt; });
         obs = obs.filter(o => o.x > -30);
         for (const o of obs) {
           const ox = o.x + 1, ow = o.k.w - 2, oy = GY - o.k.h + 1;
           if (P.x + 3 < ox + ow && P.x + P.w - 3 > ox && P.y + P.h - 2 > oy) {
             state = 'over'; const km = dist / 100;
-            if (km > best) { best = km; try { localStorage.setItem('ash-runner-best', String(best)); } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); }
-            msg.innerHTML = '<div>GAME OVER · ' + km.toFixed(1) + ' KM<br>TAP TO RIDE AGAIN<br><a href="#start">PLAYER 2, PRESS START</a></div>'; msg.hidden = false;
+            if (km > best) { best = km; try { localStorage.setItem(bestKey(route), String(best)); } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); }
+            msg.innerHTML = '<div>GAME OVER · ' + km.toFixed(1) + ' KM IN ' + esc(route.name) + '<br>TAP TO RIDE AGAIN OR PICK A NEW COUNTRY<br><a href="#start">PLAYER 2, PRESS START</a></div>'; msg.hidden = false;
             break;
           }
         }
         kmEl.textContent = 'KM ' + (dist / 100).toFixed(1);
       }
-      bg();
+      route.scene(); road(route.road[0], route.road[1]);
       obs.forEach(o => o.k.draw(o));
       const bob = state === 'run' && P.y >= GY - P.h - .5 ? (Math.floor(t / 6) % 2) : 0;
       sprite(rider, P.x, Math.round(P.y) - bob);
