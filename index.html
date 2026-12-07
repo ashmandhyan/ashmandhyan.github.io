@@ -286,7 +286,7 @@ a{color:inherit}
 
   const tiles = [
     ['Two wheels', 'Weekends belong to a silver scrambler. The big one so far: riding the Indian Himalayas all the way up to Umling La.', 100, 'var(--sky)'],
-    ['Travel', 'Twenty-two countries and 29 cities and counting, from Siem Reap and Ladakh to Barcelona, Big Sur and the Swiss lakes.', 11, 'var(--tom)', '22 / 195 COUNTRIES'],
+    ['Travel', 'Twenty-five countries and 38 cities and counting, from Siem Reap and Ladakh to Venice, the US West Coast and the Swiss lakes.', 13, 'var(--tom)', '25 / 195 COUNTRIES'],
     ['Gaming', 'Games are why I ended up building a gaming startup, not the other way round.', 100, 'var(--mint)'],
     ['Breaking AI tools', 'If there\u2019s a new model or agent, I\u2019m trying to make it do my admin by the weekend.', 85, '#b9a3ff'],
     ['Learning Spanish', 'Nivel: muy principiante. Duolingo owl is disappointed but hopeful.', 15, 'var(--yel)'],
@@ -295,12 +295,12 @@ a{color:inherit}
   document.getElementById('tiles').innerHTML = tiles.map(([t, d, p, c, lab]) =>
     `<article class="tile" style="background:${c}"><span class="pct px">${esc(lab || p + '% COMPLETE')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="prog"><i style="width:${p}%"></i></span></article>`).join('');
 
-  const stamps = [['PH','Philippines'],['JP','Japan'],['TW','Taiwan'],['SG','Singapore'],['TH','Thailand'],['KH','Cambodia'],['IN','India'],['AU','Australia'],['US','United States'],['GB','United Kingdom'],['FR','France'],['ES','Spain'],['IT','Italy'],['DE','Germany'],['CH','Switzerland'],['CZ','Czech Republic'],['MY','Malaysia'],['HK','Hong Kong'],['CN','China'],['VN','Vietnam'],['NL','Netherlands'],['BE','Belgium']];
-  const cities = ['Manila','Tokyo','Taipei','Hong Kong','Shanghai','Singapore','Kuala Lumpur','Bangkok','Ho Chi Minh City','Siem Reap','Leh','Sydney','Melbourne','San Francisco','Big Sur','Los Angeles','Las Vegas','New York','London','Paris','Barcelona','Madrid','Toledo','Amsterdam','Leiden','Brussels','Berlin','Geneva','Prague'];
+  const stamps = [['PH','Philippines'],['JP','Japan'],['TW','Taiwan'],['SG','Singapore'],['TH','Thailand'],['KH','Cambodia'],['IN','India'],['AU','Australia'],['US','United States'],['GB','United Kingdom'],['FR','France'],['ES','Spain'],['IT','Italy'],['DE','Germany'],['CH','Switzerland'],['CZ','Czech Republic'],['MY','Malaysia'],['HK','Hong Kong'],['CN','China'],['VN','Vietnam'],['NL','Netherlands'],['BE','Belgium'],['AE','UAE'],['ID','Indonesia'],['MO','Macau']];
+  const cities = ['Manila','Tokyo','Taipei','Hong Kong','Macau','Shanghai','Singapore','Kuala Lumpur','Bangkok','Ho Chi Minh City','Siem Reap','Leh','Dubai','Sydney','Central Coast','Newcastle','Melbourne','Seattle','San Francisco','Big Sur','Los Angeles','Las Vegas','New York','New Jersey','London','Paris','Barcelona','Madrid','Toledo','Venice','Florence','Milan','Amsterdam','Leiden','Brussels','Berlin','Geneva','Prague'];
   document.getElementById('cities').textContent = 'Cities unlocked: ' + cities.join(' · ');
   const sc4 = ['var(--yel)','var(--mint)','var(--sky)','#ff9ecb'];
   document.getElementById('stamps').innerHTML = stamps.map(([c, n], i) => `<span class="stamp"><b style="background:${sc4[i % 4]}">${esc(c)}</b>${esc(n)}</span>`).join('');
-  const saves = ['TOKYO', 'LADAKH', 'BARCELONA', 'SIEM REAP', 'BIG SUR', 'AMSTERDAM', 'SHANGHAI', 'GENEVA', 'PRAGUE', 'SYDNEY', 'MANILA'];
+  const saves = ['TOKYO', 'LADAKH', 'BARCELONA', 'SIEM REAP', 'BIG SUR', 'AMSTERDAM', 'SHANGHAI', 'VENICE', 'DUBAI', 'SEATTLE', 'GENEVA', 'PRAGUE', 'SYDNEY', 'MANILA'];
   const saveEl = document.querySelector('.save');
   if (saveEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let si = 0; setInterval(() => { si = (si + 1) % saves.length; saveEl.textContent = 'SAVE POINT: ' + saves[si]; }, 2600); }
 
