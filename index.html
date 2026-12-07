@@ -293,10 +293,10 @@ a{color:inherit}
   const tiles = [
     ['Two wheels', 'Weekends belong to a silver scrambler. The big one so far: riding the Indian Himalayas all the way up to Umling La.', 100, 'var(--sky)'],
     ['Travel', 'Twenty-five countries and 40 cities and counting, from Siem Reap and Ladakh to Venice, the US West Coast and the Swiss lakes.', 13, 'var(--tom)', '25 / 195 COUNTRIES'],
-    ['Gaming', 'Games are why I ended up building a gaming startup, not the other way round.', 100, 'var(--mint)'],
+    ['Gaming', 'A lifelong armchair general. Chessboards and tabletop mini wars first, then empire building at 2am in StarCraft and Command & Conquer. Took it so seriously I started a gaming company.', 100, 'var(--mint)', 'WORLD DOMINATION: IN PROGRESS'],
     ['Breaking AI tools', 'If there\u2019s a new model or agent, I\u2019m trying to make it do my admin by the weekend.', 85, '#b9a3ff'],
     ['Learning Spanish', 'Nivel: muy principiante. Duolingo owl is disappointed but hopeful.', 15, 'var(--yel)'],
-    ['Building things', 'Startups, side projects, and right now renovating a house and a farmhouse.', 60, '#ff9ecb']
+    ['Building things', 'Startups, side projects, and right now a house and a farmhouse. Basically real-time strategy, except the builders don\u2019t respond to hotkeys.', 60, '#ff9ecb', 'BUILD QUEUE: FULL']
   ];
   document.getElementById('tiles').innerHTML = tiles.map(([t, d, p, c, lab]) =>
     `<article class="tile" style="background:${c}"><span class="pct px">${esc(lab || p + '% COMPLETE')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="prog"><i style="width:${p}%"></i></span></article>`).join('');
