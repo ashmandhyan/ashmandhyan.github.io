@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ash Mandhyan</title>
-<meta name="claude:search" content="A playful personal homepage styled like a video game character-select screen. A yellow arcade band with a pixel-art rider beside a motorbike and a dog at sunset, stat bars and a press-start button, then a quest log of achievements, side quests for hobbies and a contact screen. Personal website, gamer-style about page, retro game UI portfolio.">
+<meta name="claude:search" content="A playful personal homepage styled like a video game character-select screen. A yellow arcade band with a pixel-art rider beside a motorbike and a dog at sunset, stat bars and a press-start button, then a quest log of achievements, side quests for hobbies, a contact screen and a playable pixel motorbike runner game. Personal website, gamer-style about page, retro game UI portfolio.">
 <meta name="description" content="Ash Mandhyan: commerce, creators, games and AI. Player 1, based in Manila.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,7 @@ a{color:inherit}
       <a href="#quests">Quest log</a>
       <a href="#side">Side quests</a>
       <a href="#start">Press start</a>
+      <a href="#bonus">Bonus level</a>
     </nav>
   </div>
 </header>
@@ -201,6 +202,33 @@ a{color:inherit}
 </section>
 
 <style>
+.bonus{background:#191530;color:#f3f0ff}
+.bonus .sec-head p{color:#bdb7dc}
+.screen{position:relative;border:3px solid #000;border-radius:14px;box-shadow:6px 6px 0 var(--tom);overflow:hidden;background:#ffb347;cursor:pointer;touch-action:manipulation}
+.screen canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.screen:focus-visible{outline:3px solid var(--yel);outline-offset:4px}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px;font-size:clamp(9px,1.4vw,12px);color:#191530;pointer-events:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;pointer-events:none}
+.msg div{background:#191530;color:var(--yel);border-radius:8px;padding:12px 16px;font-size:clamp(10px,1.6vw,13px);line-height:1.7}
+.msg a{pointer-events:auto;color:#fff}
+.howto{margin-top:16px;color:#bdb7dc;font-size:15px}
+</style>
+<section class="band bonus" id="bonus">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="px">Bonus level</h2>
+      <p>Manila traffic, but make it a game. Jump the cones, potholes and jeepneys. Your best run is saved in this browser.</p>
+    </div>
+    <div class="screen" id="screen" tabindex="0" role="application" aria-label="Motorbike runner game. Press space or tap to jump.">
+      <canvas id="game" width="320" height="110"></canvas>
+      <div class="hud px"><span id="km">KM 0.0</span><span id="best">BEST 0.0</span></div>
+      <div class="msg px" id="msg"><div>TAP OR PRESS SPACE TO RIDE</div></div>
+    </div>
+    <p class="howto">Tap the screen, press space or the up arrow to jump. Speed picks up the further you ride.</p>
+  </div>
+</section>
+
+<style>
 .foot{background:#191530;color:#bdb7dc}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px);font-size:15px}
 .foot a{color:var(--yel);text-underline-offset:4px;padding:6px 0}
@@ -327,6 +355,94 @@ a{color:inherit}
     c += `<g class="coin" style="transform-origin:${x + 1}px ${y + 1}px;animation-delay:${d}s">${R(x, y, 2, 2, '#191530')}${R(x + .3, y + .3, 1.4, 1.4, '#ffcf3f')}</g>`;
   }
   document.getElementById('coins').innerHTML = c;
+
+
+  /* bonus level: bike runner */
+  {
+    const cv = document.getElementById('game'), cx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, GY = 96;
+    const kmEl = document.getElementById('km'), bestEl = document.getElementById('best'), msg = document.getElementById('msg'), scr = document.getElementById('screen');
+    let best = 0; try { best = parseFloat(localStorage.getItem('ash-runner-best')) || 0; } catch (e) {}
+    bestEl.textContent = 'BEST ' + best.toFixed(1);
+    const pal = { K:'#1b1720', S:'#b9825b', A:'#111018', M:'#d8b45a', B:'#2a1f1a', V:'#9aa0ab', W:'#2b2e3a', T:'#a8743f', G:'#c9ccd4', D:'#2b2b35', O:'#191530', Y:'#ffe27a', H:'#8a8f9c' };
+    const rider = [
+      '........KKKK............',
+      '.......KKKKKK...........',
+      '.......KSSSSK...........',
+      '.......AAMAAA...........',
+      '.......SSSSSS...........',
+      '.......BBSSBB...........',
+      '........BBBB............',
+      '......WVVVVW............',
+      '......WVVVVWSS..........',
+      '......WVVVVW.SSS........',
+      '......VVVVVV...SKK......',
+      '....TTTTTTGGGGGG.KYY....',
+      '...DDDDDDDGGGGGGDD.YY...',
+      '..OOO..DDHHHHDD...DOOO..',
+      '.OO.OO..DHHHHD...DOO.OO.',
+      '.O.H.O...DDDD...D.O.H.O.',
+      '.OO.OO..........OO.OO...',
+      '..OOO............OOO....'
+    ];
+    const sprite = (map, x, y) => { map.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const c = pal[row[i]]; if (c) { cx.fillStyle = c; cx.fillRect(x + i, y + j, 1, 1); } } }); };
+    const P = { x: 26, y: GY - 18, vy: 0, w: 22, h: 18 };
+    let obs = [], dist = 0, speed = 1.7, state = 'idle', gap = 90, t = 0, last = 0;
+    const kinds = [
+      { w: 6, h: 9, draw: (o) => { cx.fillStyle = '#ff5a36'; cx.fillRect(o.x + 2, GY - 9, 2, 2); cx.fillRect(o.x + 1, GY - 7, 4, 3); cx.fillStyle = '#fff'; cx.fillRect(o.x + 1, GY - 5, 4, 1); cx.fillStyle = '#ff5a36'; cx.fillRect(o.x, GY - 4, 6, 3); cx.fillStyle = '#191530'; cx.fillRect(o.x - 1, GY - 1, 8, 1); } },
+      { w: 12, h: 3, draw: (o) => { cx.fillStyle = '#191530'; cx.fillRect(o.x, GY - 1, 12, 2); cx.fillStyle = '#3a335e'; cx.fillRect(o.x + 2, GY - 2, 8, 1); } },
+      { w: 22, h: 14, draw: (o) => { const x = o.x, y = GY - 14; cx.fillStyle = '#191530'; cx.fillRect(x, y, 22, 12); cx.fillStyle = '#33d6a6'; cx.fillRect(x + 1, y + 1, 20, 10); cx.fillStyle = '#ffcf3f'; cx.fillRect(x + 1, y + 1, 20, 2); cx.fillStyle = '#5aa9ff'; for (let i = 0; i < 4; i++) cx.fillRect(x + 3 + i * 4, y + 4, 3, 3); cx.fillStyle = '#ff5a36'; cx.fillRect(x + 1, y + 8, 20, 1); cx.fillStyle = '#191530'; cx.fillRect(x + 3, y + 11, 4, 3); cx.fillRect(x + 15, y + 11, 4, 3); } }
+    ];
+    const reset = () => { obs = []; dist = 0; speed = 1.7; gap = 90; P.y = GY - P.h; P.vy = 0; };
+    const jump = () => {
+      if (state === 'idle' || state === 'over') { reset(); state = 'run'; msg.hidden = true; return; }
+      if (P.y >= GY - P.h - .5) P.vy = -4.3;
+    };
+    const bg = () => {
+      cx.fillStyle = '#ffb347'; cx.fillRect(0, 0, W, H);
+      cx.fillStyle = '#ff9a3c'; cx.fillRect(0, 0, W, 22);
+      cx.fillStyle = '#ffe27a'; cx.fillRect(250, 14, 14, 14);
+      const off = (dist * .25) % 64;
+      cx.fillStyle = '#c65a2e';
+      for (let i = -1; i < 7; i++) { const bx = i * 64 - off; cx.fillRect(bx + 4, 52, 10, 44); cx.fillRect(bx + 18, 42, 8, 54); cx.fillRect(bx + 30, 60, 12, 36); cx.fillRect(bx + 46, 48, 9, 48); }
+      cx.fillStyle = '#191530'; cx.fillRect(0, GY, W, H - GY);
+      cx.fillStyle = '#ffcf3f'; const d = (dist % 24); for (let x = -d; x < W; x += 24) cx.fillRect(x, GY + 7, 10, 1);
+    };
+    const frame = (now) => {
+      const dt = Math.min(2.5, (now - (last || now)) / 16.67); last = now; t += dt;
+      if (state === 'run') {
+        dist += speed * dt; speed = Math.min(4.2, speed + .0012 * dt);
+        P.vy += .26 * dt; P.y += P.vy * dt; if (P.y > GY - P.h) { P.y = GY - P.h; P.vy = 0; }
+        gap -= speed * dt;
+        if (gap <= 0) { const pool = dist > 900 ? 3 : 2; const k = kinds[Math.floor(Math.random() * pool)]; obs.push({ x: W + 4, k }); gap = 70 + Math.random() * 90 + speed * 12; }
+        obs.forEach(o => { o.x -= speed * dt; });
+        obs = obs.filter(o => o.x > -30);
+        for (const o of obs) {
+          const ox = o.x + 1, ow = o.k.w - 2, oy = GY - o.k.h + 1;
+          if (P.x + 3 < ox + ow && P.x + P.w - 3 > ox && P.y + P.h - 2 > oy) {
+            state = 'over'; const km = dist / 100;
+            if (km > best) { best = km; try { localStorage.setItem('ash-runner-best', String(best)); } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); }
+            msg.innerHTML = '<div>GAME OVER · ' + km.toFixed(1) + ' KM<br>TAP TO RIDE AGAIN<br><a href="#start">PLAYER 2, PRESS START</a></div>'; msg.hidden = false;
+            break;
+          }
+        }
+        kmEl.textContent = 'KM ' + (dist / 100).toFixed(1);
+      }
+      bg();
+      obs.forEach(o => o.k.draw(o));
+      const bob = state === 'run' && P.y >= GY - P.h - .5 ? (Math.floor(t / 6) % 2) : 0;
+      sprite(rider, P.x, Math.round(P.y) - bob);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    scr.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; e.preventDefault(); scr.focus({ preventScroll: true }); jump(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Space' && e.code !== 'ArrowUp') return;
+      const r = scr.getBoundingClientRect();
+      const visible = r.top < innerHeight && r.bottom > 0;
+      if (document.activeElement === scr || (state === 'run' && visible)) { e.preventDefault(); jump(); }
+    });
+  }
 
   document.getElementById('yr').textContent = String(new Date().getFullYear());
   const btn = document.getElementById('copyEmail');
