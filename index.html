@@ -161,8 +161,18 @@ a{color:inherit}
 .stamps{margin-top:clamp(28px,4vw,44px)}
 .stamps h3{font-size:14px;color:var(--yel);margin-bottom:16px}
 .stamprow{display:flex;flex-wrap:wrap;gap:10px}
-.stamp{display:inline-flex;align-items:center;gap:8px;border:2px dashed #bdb7dc;border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;color:#f3f0ff}
-.cities{margin-top:16px;font-size:14px;line-height:1.7;color:#bdb7dc;max-width:900px}
+.stamp{display:inline-flex;align-items:center;gap:8px;border:2px dashed #bdb7dc;border-radius:10px;padding:8px 12px;min-height:44px;font:600 15px/1.2 Rubik,system-ui,sans-serif;color:#f3f0ff;background:transparent;cursor:pointer;transition:transform .12s}
+.stamp:hover{transform:rotate(-2deg)}
+.stamp[aria-pressed="true"]{border:2px solid var(--yel);background:rgba(255,207,63,.14);transform:rotate(-2deg)}
+.stamp:focus-visible,.stamppick select:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.stamppick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
+.stamppick label{font-weight:600;color:#f3f0ff}
+.stamppick select{font:600 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 12px;border:2px solid #000;border-radius:8px;background:var(--yel);color:#191530;box-shadow:3px 3px 0 #000;cursor:pointer}
+.cities{margin-top:18px;border:2px dashed var(--yel);border-radius:12px;padding:16px 18px;max-width:640px;color:#f3f0ff}
+.cities .px{font-size:11px;color:var(--yel)}
+.cities ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cities li{background:#2a2450;border-radius:6px;padding:6px 10px;font-weight:600}
+.cities p{margin:10px 0 0;color:#bdb7dc;font-size:15px}
 .stamp b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:10px;color:#191530;padding:5px 6px;border-radius:4px}
 @media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
@@ -176,8 +186,9 @@ a{color:inherit}
     <div class="tiles" id="tiles"></div>
     <div class="stamps">
       <h3 class="px">Passport stamps</h3>
+      <div class="stamppick"><label for="cpick">Pick a country</label><select id="cpick"></select></div>
       <div class="stamprow" id="stamps"></div>
-      <p class="cities" id="cities"></p>
+      <div class="cities" id="cities" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -301,11 +312,32 @@ a{color:inherit}
   document.getElementById('tiles').innerHTML = tiles.map(([t, d, p, c, lab]) =>
     `<article class="tile" style="background:${c}"><span class="pct px">${esc(lab || p + '% COMPLETE')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="prog"><i style="width:${p}%"></i></span></article>`).join('');
 
-  const stamps = [['PH','Philippines'],['JP','Japan'],['TW','Taiwan'],['SG','Singapore'],['TH','Thailand'],['KH','Cambodia'],['IN','India'],['AU','Australia'],['US','United States'],['GB','United Kingdom'],['FR','France'],['ES','Spain'],['IT','Italy'],['DE','Germany'],['CH','Switzerland'],['CZ','Czech Republic'],['MY','Malaysia'],['HK','Hong Kong'],['CN','China'],['VN','Vietnam'],['NL','Netherlands'],['BE','Belgium'],['AE','UAE'],['ID','Indonesia'],['MO','Macau']];
-  const cities = ['Manila','Tokyo','Taipei','Hong Kong','Macau','Shanghai','Singapore','Kuala Lumpur','Bali','Jakarta','Bangkok','Ho Chi Minh City','Siem Reap','Leh','Dubai','Sydney','Central Coast','Newcastle','Melbourne','Seattle','San Francisco','Big Sur','Los Angeles','Las Vegas','New York','New Jersey','London','Paris','Barcelona','Madrid','Toledo','Venice','Florence','Milan','Amsterdam','Leiden','Brussels','Berlin','Geneva','Prague'];
-  document.getElementById('cities').textContent = 'Cities unlocked: ' + cities.join(' · ');
+  const stamps = [
+    ['PH','Philippines',['Manila']], ['JP','Japan',['Tokyo']], ['TW','Taiwan',['Taipei']], ['SG','Singapore',['Singapore']],
+    ['TH','Thailand',['Bangkok']], ['KH','Cambodia',['Siem Reap']], ['IN','India',['Leh, Ladakh']],
+    ['AU','Australia',['Sydney','Central Coast','Newcastle','Melbourne']],
+    ['US','United States',['Seattle','San Francisco','Big Sur','Los Angeles','Las Vegas','New York','New Jersey'],'Plus road trips across the western and central states.'],
+    ['GB','United Kingdom',['London']], ['FR','France',['Paris']], ['ES','Spain',['Barcelona','Madrid','Toledo']], ['IT','Italy',['Venice','Florence','Milan']],
+    ['DE','Germany',['Berlin']], ['CH','Switzerland',['Geneva']], ['CZ','Czech Republic',['Prague']], ['MY','Malaysia',['Kuala Lumpur']],
+    ['HK','Hong Kong',['Hong Kong']], ['CN','China',['Shanghai']], ['VN','Vietnam',['Ho Chi Minh City']], ['NL','Netherlands',['Amsterdam','Leiden']],
+    ['BE','Belgium',['Brussels']], ['AE','UAE',['Dubai']], ['ID','Indonesia',['Bali','Jakarta']], ['MO','Macau',['Macau']]
+  ];
   const sc4 = ['var(--yel)','var(--mint)','var(--sky)','#ff9ecb'];
-  document.getElementById('stamps').innerHTML = stamps.map(([c, n], i) => `<span class="stamp"><b style="background:${sc4[i % 4]}">${esc(c)}</b>${esc(n)}</span>`).join('');
+  const nCities = stamps.reduce((n, st) => n + st[2].length, 0);
+  const stampRow = document.getElementById('stamps'), cityBox = document.getElementById('cities'), cpick = document.getElementById('cpick');
+  cpick.innerHTML = `<option value="">All ${stamps.length} countries</option>` + stamps.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
+  stampRow.innerHTML = stamps.map(([c, n], i) => `<button type="button" class="stamp" data-c="${esc(c)}" aria-pressed="false"><b style="background:${sc4[i % 4]}">${esc(c)}</b>${esc(n)}</button>`).join('');
+  const showCountry = (code) => {
+    const st = stamps.find(x => x[0] === code);
+    cpick.value = st ? code : '';
+    stampRow.querySelectorAll('.stamp').forEach(b => b.setAttribute('aria-pressed', String(!!st && b.dataset.c === code)));
+    if (!st) { cityBox.innerHTML = `<span class="px">${nCities} CITIES · ${stamps.length} COUNTRIES</span><p>Pick a country or tap a stamp to see the cities unlocked there.</p>`; return; }
+    const [c, n, list, note] = st;
+    cityBox.innerHTML = `<span class="px">${esc(n.toUpperCase())} · ${list.length} ${list.length === 1 ? 'CITY' : 'CITIES'}</span><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${note ? `<p>${esc(note)}</p>` : ''}`;
+  };
+  cpick.addEventListener('change', () => showCountry(cpick.value));
+  stampRow.addEventListener('click', (e) => { const b = e.target.closest('.stamp'); if (b) showCountry(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.c); });
+  showCountry('');
   const saves = ['TOKYO', 'LADAKH', 'BARCELONA', 'SIEM REAP', 'BIG SUR', 'AMSTERDAM', 'SHANGHAI', 'VENICE', 'DUBAI', 'SEATTLE', 'GENEVA', 'PRAGUE', 'SYDNEY', 'MANILA'];
   const saveEl = document.querySelector('.save');
   if (saveEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let si = 0; setInterval(() => { si = (si + 1) % saves.length; saveEl.textContent = 'SAVE POINT: ' + saves[si]; }, 2600); }
