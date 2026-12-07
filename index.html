@@ -42,7 +42,7 @@ a{color:inherit}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="mark px" href="#home">ASH.EXE</a>
+    <a class="mark px" href="https://www.linkedin.com/in/ashmandhyan/" rel="me">LINKEDIN</a>
     <nav aria-label="Main">
       <a href="#quests">Quest log</a>
       <a href="#side">Side quests</a>
@@ -160,20 +160,7 @@ a{color:inherit}
 .prog i{display:block;height:100%;background:#191530}
 .stamps{margin-top:clamp(28px,4vw,44px)}
 .stamps h3{font-size:14px;color:var(--yel);margin-bottom:16px}
-.stamprow{display:flex;flex-wrap:wrap;gap:10px}
-.stamp{display:inline-flex;align-items:center;gap:8px;border:2px dashed #bdb7dc;border-radius:10px;padding:8px 12px;min-height:44px;font:600 15px/1.2 Rubik,system-ui,sans-serif;color:#f3f0ff;background:transparent;cursor:pointer;transition:transform .12s}
-.stamp:hover{transform:rotate(-2deg)}
-.stamp[aria-pressed="true"]{border:2px solid var(--yel);background:rgba(255,207,63,.14);transform:rotate(-2deg)}
-.stamp:focus-visible,.stamppick select:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.stamppick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
-.stamppick label{font-weight:600;color:#f3f0ff}
-.stamppick select{font:600 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 12px;border:2px solid #000;border-radius:8px;background:var(--yel);color:#191530;box-shadow:3px 3px 0 #000;cursor:pointer}
-.cities{margin-top:18px;border:2px dashed var(--yel);border-radius:12px;padding:16px 18px;max-width:640px;color:#f3f0ff}
-.cities .px{font-size:11px;color:var(--yel)}
-.cities ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.cities li{background:#2a2450;border-radius:6px;padding:6px 10px;font-weight:600}
-.cities p{margin:10px 0 0;color:#bdb7dc;font-size:15px}
-.stamp b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:10px;color:#191530;padding:5px 6px;border-radius:4px}
+.cities{font-size:16px;line-height:1.8;color:#f3f0ff;max-width:900px;margin:0}
 @media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -185,10 +172,8 @@ a{color:inherit}
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="stamps">
-      <h3 class="px">Passport stamps</h3>
-      <div class="stamppick"><label for="cpick">Pick a country</label><select id="cpick"></select></div>
-      <div class="stamprow" id="stamps"></div>
-      <div class="cities" id="cities" aria-live="polite"></div>
+      <h3 class="px">Cities unlocked</h3>
+      <p class="cities" id="cities"></p>
     </div>
   </div>
 </section>
@@ -244,15 +229,15 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="px">Bonus level</h2>
-      <p>Pick a country and ride it. Jump whatever the road throws at you, from Manila jeepneys to Ladakh yaks and Sydney kangaroos. Your best run in each country is saved in this browser.</p>
+      <p>Pick a destination and ride it. Jump whatever the road throws at you, from Manila jeepneys to Ladakh yaks and Sydney kangaroos. Your best run in each destination is saved in this browser.</p>
     </div>
-    <div class="routes" id="routes" role="group" aria-label="Pick a country to ride"></div>
+    <div class="routes" id="routes" role="group" aria-label="Pick a destination to ride"></div>
     <div class="screen" id="screen" tabindex="0" role="application" aria-label="Motorbike runner game. Press space or tap to jump.">
       <canvas id="game" width="320" height="110"></canvas>
       <div class="hud px"><span id="km">KM 0.0</span><span id="best">BEST 0.0</span></div>
       <div class="msg px" id="msg"><div>TAP OR PRESS SPACE TO RIDE</div></div>
     </div>
-    <p class="howto">Choose a country above, then tap the screen, press space or the up arrow to jump. Speed picks up the further you ride.</p>
+    <p class="howto">Choose a destination above, then tap the screen, press space or the up arrow to jump. Speed picks up the further you ride.</p>
   </div>
 </section>
 
@@ -264,8 +249,8 @@ a{color:inherit}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Ash Mandhyan · Manila · No continues were harmed.</span>
-    <span class="links"><a href="https://www.linkedin.com/in/ashmandhyan/">LinkedIn</a><a href="#home">Back to title screen</a></span>
+    <span>© <span id="yr">2026</span> Ash Mandhyan · No continues were harmed.</span>
+    <span class="links"><a href="#home">Back to title screen</a></span>
   </div>
 </footer>
 
@@ -291,8 +276,7 @@ a{color:inherit}
 
   const badges = [
     ['Rode to the roof of the world', 'One of 14 riders who became the first Filipinos to reach Umling La in the Indian Himalayas, the highest motorable pass on Earth at 19,024 ft, in July 2023.', 'Read on When In Manila', 'https://www.wheninmanila.com/filipino-riders-reach-worlds-highest-motorable-pass/', 'var(--tom)'],
-    ['Founder & CEO, MetaverseGo', 'Started a web3 gaming app in 2022 to make NFT games easy for normal people: sign up with a mobile number, no crypto degree required.', 'Read on Rappler', 'https://www.rappler.com/technology/features/things-to-know-metaversego-plans-nft-games-more-accessible/', 'var(--mint)'],
-    ['Took the stage', 'Spoke on Gaming 3.0: crypto, the metaverse and what comes next at The Current 2023.', 'Speaker page', 'https://www.thecurrent.world/speakers/ash-mandhyan/', 'var(--sky)'],
+    ['Founder & CEO, MetaverseGo', 'Started a web3 gaming app in 2022 to make next-gen games easy for normal people: sign up with a mobile number, no tech degree required.', 'Read on Rappler', 'https://www.rappler.com/technology/features/things-to-know-metaversego-plans-nft-games-more-accessible/', 'var(--mint)'],
     ['Podcast guest', 'Talked e-commerce, Facebook days and building MetaverseGo on The RJ Ledesma Podcast, episode 117.', 'Listen', 'https://shows.acast.com/the-rj-ledesma-podcast/episodes/ep-117-ash-mandhyan-founder-and-ceo-of-metaversego', 'var(--yel)'],
     ['Ran the warehouse', 'Led operations at Lazada Philippines: supply chain, vendors and the very real business of getting parcels to doors.', null, null, 'var(--tom)'],
     ['Solved for clients at Facebook', 'Headed client solutions in the Philippines, helping brands figure out what actually works on social.', null, null, 'var(--sky)'],
@@ -322,22 +306,7 @@ a{color:inherit}
     ['HK','Hong Kong',['Hong Kong']], ['CN','China',['Shanghai']], ['VN','Vietnam',['Ho Chi Minh City']], ['NL','Netherlands',['Amsterdam','Leiden']],
     ['BE','Belgium',['Brussels']], ['AE','UAE',['Dubai']], ['ID','Indonesia',['Bali','Jakarta']], ['MO','Macau',['Macau']]
   ];
-  const sc4 = ['var(--yel)','var(--mint)','var(--sky)','#ff9ecb'];
-  const nCities = stamps.reduce((n, st) => n + st[2].length, 0);
-  const stampRow = document.getElementById('stamps'), cityBox = document.getElementById('cities'), cpick = document.getElementById('cpick');
-  cpick.innerHTML = `<option value="">All ${stamps.length} countries</option>` + stamps.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
-  stampRow.innerHTML = stamps.map(([c, n], i) => `<button type="button" class="stamp" data-c="${esc(c)}" aria-pressed="false"><b style="background:${sc4[i % 4]}">${esc(c)}</b>${esc(n)}</button>`).join('');
-  const showCountry = (code) => {
-    const st = stamps.find(x => x[0] === code);
-    cpick.value = st ? code : '';
-    stampRow.querySelectorAll('.stamp').forEach(b => b.setAttribute('aria-pressed', String(!!st && b.dataset.c === code)));
-    if (!st) { cityBox.innerHTML = `<span class="px">${nCities} CITIES · ${stamps.length} COUNTRIES</span><p>Pick a country or tap a stamp to see the cities unlocked there.</p>`; return; }
-    const [c, n, list, note] = st;
-    cityBox.innerHTML = `<span class="px">${esc(n.toUpperCase())} · ${list.length} ${list.length === 1 ? 'CITY' : 'CITIES'}</span><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${note ? `<p>${esc(note)}</p>` : ''}`;
-  };
-  cpick.addEventListener('change', () => showCountry(cpick.value));
-  stampRow.addEventListener('click', (e) => { const b = e.target.closest('.stamp'); if (b) showCountry(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.c); });
-  showCountry('');
+  document.getElementById('cities').textContent = stamps.flatMap(st => st[2]).join(' · ');
   const saves = ['TOKYO', 'LADAKH', 'BARCELONA', 'SIEM REAP', 'BIG SUR', 'AMSTERDAM', 'SHANGHAI', 'VENICE', 'DUBAI', 'SEATTLE', 'GENEVA', 'PRAGUE', 'SYDNEY', 'MANILA'];
   const saveEl = document.querySelector('.save');
   if (saveEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let si = 0; setInterval(() => { si = (si + 1) % saves.length; saveEl.textContent = 'SAVE POINT: ' + saves[si]; }, 2600); }
@@ -472,7 +441,7 @@ a{color:inherit}
       const x = o.x, c = '#b9825b', d = '#8a5a3a'; box(c, x + 1, GY - 15, 3, 3); box(d, x + 2, GY - 17, 1, 2); box(c, x + 3, GY - 12, 4, 7);
       box('#e8d5b0', x + 3, GY - 10, 2, 4); box(c, x + 2, GY - 6, 5, 3); box(d, x + 1, GY - 3, 6, 2); box(c, x + 7, GY - 6, 2, 2); box(c, x + 8, GY - 4, 1, 3); box('#191530', x + 1, GY - 14, 1, 1); } };
 
-    /* scenery, one per country */
+    /* scenery, one per destination */
     const routes = [
       { id: 'manila', name: 'MANILA', road: ['#191530', '#ffcf3f'], obs: [cone, pothole, vehicle(22, 14, '#33d6a6', '#ffcf3f', '#5aa9ff', '#ff5a36')], scene: () => {
         sky('#ff9a3c', '#ffb347'); box('#ffe27a', 250, 14, 14, 14);
@@ -542,7 +511,7 @@ a{color:inherit}
           if (P.x + 3 < ox + ow && P.x + P.w - 3 > ox && P.y + P.h - 2 > oy) {
             state = 'over'; const km = dist / 100;
             if (km > best) { best = km; try { localStorage.setItem(bestKey(route), String(best)); } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); }
-            msg.innerHTML = '<div>GAME OVER · ' + km.toFixed(1) + ' KM IN ' + esc(route.name) + '<br>TAP TO RIDE AGAIN OR PICK A NEW COUNTRY<br><a href="#start">PLAYER 2, PRESS START</a></div>'; msg.hidden = false;
+            msg.innerHTML = '<div>GAME OVER · ' + km.toFixed(1) + ' KM IN ' + esc(route.name) + '<br>TAP TO RIDE AGAIN OR PICK A NEW DESTINATION<br><a href="#start">PLAYER 2, PRESS START</a></div>'; msg.hidden = false;
             break;
           }
         }
