@@ -55,7 +55,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 h1,h2{margin:0;line-height:1.1;text-wrap:balance}
 h3{margin:0;line-height:1.15;text-wrap:pretty}
-section[id]{scroll-margin-top:64px}
 img,svg,canvas{max-width:100%}
 p{margin:0}
 a{color:inherit}
@@ -267,6 +266,15 @@ a{color:inherit}
 .routes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .routes button{font-family:"Press Start 2P",monospace;font-size:10px;min-height:44px;padding:0 14px;border:2px solid #000;border-radius:8px;background:#2a2450;color:#f3f0ff;cursor:pointer;box-shadow:3px 3px 0 #000}
 @media(max-width:600px){.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.routes button:last-child:nth-child(odd){grid-column:1/-1}.routes button{padding:0 8px;font-size:9px}.msg{padding:8px}.msg div{padding:8px 10px;font-size:9px;line-height:1.6}}
+.lvl{display:none;grid-template-columns:52px minmax(0,1fr) 52px;align-items:stretch;gap:8px;margin-bottom:14px}
+.lvl .arw{display:grid;place-items:center;min-height:56px;border:2px solid #000;border-radius:8px;background:var(--yel);color:#191530;box-shadow:3px 3px 0 #000;cursor:pointer;touch-action:manipulation}
+.lvl .arw:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.lvl .arw:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.lvlname{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#2a2450;border:2px solid #000;border-radius:8px;box-shadow:3px 3px 0 #000;color:#f3f0ff;padding:8px 6px;min-width:0}
+.lvlname b{font-weight:400;font-size:12px;color:var(--yel);line-height:1.3;overflow-wrap:anywhere}
+.lvlname span{font-size:7px;opacity:.75;letter-spacing:.05em}
+@media(max-width:600px),(max-height:500px) and (orientation:landscape){.routes{display:none}.lvl{display:grid}}
+@media(max-height:500px) and (orientation:landscape){.top .wrap{padding:2px max(5vw,16px)}.top nav a{padding:6px 0;font-size:14px}html{scroll-padding-top:44px}.bonus{padding-top:14px}.bonus .sec-head{margin-bottom:10px}.bonus .sec-head h2{font-size:18px}.bonus .sec-head p{display:none}.lvl{max-width:520px}.lvl .arw{min-height:44px}.lvlname{flex-direction:row;gap:12px}.lvlname .lvlsel{display:none}}
 .routes button:hover{background:#3a335e}
 .routes button[aria-pressed="true"]{background:var(--yel);color:#191530}
 .routes button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
@@ -279,13 +287,14 @@ a{color:inherit}
       <p>Pick a destination and ride it. Jump whatever the road throws at you, from Manila jeepneys to Ladakh yaks and Sydney kangaroos, and pick up your party along the way. Your best run in each destination is saved in this browser.</p>
     </div>
     <div class="routes" id="routes" role="group" aria-label="Pick a destination to ride"></div>
+    <div class="lvl" id="lvl" role="group" aria-label="Pick a destination to ride"><button type="button" class="arw" id="lvlPrev" aria-label="Previous destination"><svg viewBox="0 0 6 8" width="15" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v8H5zM4 1h1v6H4zM3 2h1v4H3zM2 3h1v2H2z" fill="currentColor"/></svg></button><div class="lvlname px"><span class="lvlsel">SELECT DESTINATION</span><b id="lvlName">MANILA</b><span id="lvlNum">1 / 7</span></div><button type="button" class="arw" id="lvlNext" aria-label="Next destination"><svg viewBox="0 0 6 8" width="15" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v8H0zM1 1h1v6H1zM2 2h1v4H2zM3 3h1v2H3z" fill="currentColor"/></svg></button></div>
     <div class="screen" id="screen" tabindex="0" role="application" aria-label="Motorbike runner game. Press space or tap to jump.">
       <canvas id="game" width="320" height="110"></canvas>
       <div class="hud px"><span id="km">KM 0.0</span><span id="perks"></span><span id="best">BEST 0.0</span></div>
       <div class="toast px" id="toast" aria-live="polite"></div>
       <div class="msg px" id="msg"><div>TAP OR PRESS SPACE TO RIDE</div></div>
     </div>
-    <p class="howto">Choose a destination above, then tap the screen, press space or the up arrow to jump. The further you ride, the bigger your party: schnauzers at 5 KM (bark shield), birds at 12 (double jump), daughter #1 hops on the back at 20 (co-op, KM x2), turtles at 30 (slow and steady), daughter #2 takes the tank at 36 (shield +1), your wife takes the back seat at 45 (shields refilled) and the tarantula at 55 (clears the road).</p>
+    <p class="howto">Choose a destination above (on a phone, use the arrows), then tap the screen, press space or the up arrow to jump. The further you ride, the bigger your party: schnauzers at 5 KM (bark shield), birds at 12 (double jump), daughter #1 hops on the back at 20 (co-op, KM x2), turtles at 30 (slow and steady), daughter #2 takes the tank at 36 (shield +1), your wife takes the back seat at 45 (shields refilled) and the tarantula at 55 (clears the road).</p>
   </div>
 </section>
 
@@ -457,7 +466,7 @@ a{color:inherit}
   /* bonus level: bike runner */
   {
     const cv = document.getElementById('game'), cx = cv.getContext('2d');
-    const W = cv.width, H = cv.height, GY = 96;
+    let W = cv.width; const H = cv.height, GY = 96;
     const kmEl = document.getElementById('km'), bestEl = document.getElementById('best'), msg = document.getElementById('msg'), scr = document.getElementById('screen');
     const pal = { K:'#1b1720', S:'#b9825b', A:'#111018', M:'#d8b45a', B:'#2a1f1a', V:'#9aa0ab', W:'#2b2e3a', T:'#a8743f', G:'#c9ccd4', D:'#2b2b35', O:'#191530', Y:'#ffe27a', H:'#8a8f9c', b:'#5aa9ff', y:'#ffcf3f', r:'#ff5a36', n:'#33d6a6', N:'#1f8a66', L:'#e2b48c', R:'#6b4a32', w:'#f3f0ff', g:'#55556a' };
     const rider = [
@@ -536,7 +545,7 @@ a{color:inherit}
     /* repeat a scene element every `period` px, scrolling at parallax `par` */
     const tile = (par, period, fn) => { const s = dist * par, off = s % period, k0 = Math.floor(s / period); for (let i = -1; i * period - off < W + period; i++) fn(i * period - off, k0 + i); };
     /* a single landmark that drifts past and loops every `span` px */
-    const loop = (start, par, span) => ((start - dist * par) % span + span) % span - (span - W - 40);
+    const loop = (start, par, span) => (((start - dist * par) % span + span) % span - (span - 360)) * (W / 320);
     const sky = (top, low) => { box(low, 0, 0, W, H); box(top, 0, 0, W, 24); };
     const road = (c, dash) => { box(c, 0, GY, W, H - GY); cx.fillStyle = dash; const d = dist % 24; for (let x = -d; x < W; x += 24) cx.fillRect(Math.round(x), GY + 7, 10, 1); };
 
@@ -578,7 +587,7 @@ a{color:inherit}
         tile(.3, 80, (bx, k) => { const h = 26 + (k % 3) * 5; box(k % 2 ? '#f0c08a' : '#e8a46a', bx, GY - h, 26, h); cx.fillStyle = '#8a5a3a'; for (let wy = GY - h + 4; wy < GY - 4; wy += 6) for (let wx = bx + 3; wx < bx + 23; wx += 6) cx.fillRect(Math.round(wx), wy, 3, 3);
           box('#8a5a3a', bx + 48, GY - 26, 2, 26); box('#2e8a4a', bx + 41, GY - 28, 16, 2); box('#2e8a4a', bx + 44, GY - 30, 10, 2); box('#2e8a4a', bx + 40, GY - 26, 3, 2); box('#2e8a4a', bx + 55, GY - 26, 3, 2); }); } },
       { id: 'bigsur', name: 'BIG SUR', road: ['#2b2b35', '#ffcf3f'], obs: [rock, pothole, vehicle(26, 15, '#f3f0ff', '#c9ccd4', '#5aa9ff', '#ff5a36')], scene: () => {
-        sky('#ff7a5a', '#ffad7a'); box('#ffe27a', 230, 52, 18, 14); box('#2f6fb0', 0, 66, W, GY - 66); tile(.5, 36, (bx) => box('#ffcf9a', bx + 4, 70, 8, 1));
+        sky('#ff7a5a', '#ffad7a'); box('#ffe27a', W - 90, 52, 18, 14); box('#2f6fb0', 0, 66, W, GY - 66); tile(.5, 36, (bx) => box('#ffcf9a', bx + 4, 70, 8, 1));
         tile(.15, 150, (bx) => { tri(bx, GY, 80, 42, '#6b5442'); tri(bx + 48, GY, 64, 30, '#7d6450'); });
         const bx = loop(260, .3, 520); box('#e8e2d6', bx, 70, 92, 3); cx.fillStyle = '#e8e2d6';
         for (let x = 0; x <= 92; x++) { const ay = 75 + Math.round(((x - 46) / 46) ** 2 * 21); cx.fillRect(Math.round(bx + x), ay, 1, 2); if (x % 8 === 0) cx.fillRect(Math.round(bx + x), 73, 1, ay - 73); }
@@ -595,7 +604,7 @@ a{color:inherit}
           box(c, bx + 4, GY - 22, 16, 22); tri(bx + 3, GY - 22, 18, 8, '#f3f0ff'); box('#5aa9ff', bx + 7, GY - 17, 3, 4); box('#5aa9ff', bx + 14, GY - 17, 3, 4); box('#8a5a3a', bx + 10, GY - 8, 4, 8);
           box('#2e7a4a', bx + 40, GY - 16, 3, 16); box('#3a8a5a', bx + 35, GY - 24, 13, 9); }); } },
       { id: 'sydney', name: 'SYDNEY', road: ['#3a335e', '#f3f0ff'], obs: [cone, roo, vehicle(26, 15, '#f3f0ff', '#2b6fd6', '#5aa9ff', '#2b6fd6')], scene: () => {
-        sky('#4ab8f0', '#8fdcff'); box('#ffe27a', 270, 10, 12, 12); box('#2b7fd0', 0, 74, W, GY - 74); tile(.5, 44, (bx) => box('#bfe6ff', bx + 10, 80, 8, 1));
+        sky('#4ab8f0', '#8fdcff'); box('#ffe27a', W - 50, 10, 12, 12); box('#2b7fd0', 0, 74, W, GY - 74); tile(.5, 44, (bx) => box('#bfe6ff', bx + 10, 80, 8, 1));
         const hb = loop(120, .12, 460); cx.fillStyle = '#5c6070';
         for (let x = 0; x <= 150; x++) { const ay = 36 + Math.round(((x - 75) / 75) ** 2 * 36); cx.fillRect(Math.round(hb + x), ay, 1, 3); if (x % 10 === 0 && ay < 64) cx.fillRect(Math.round(hb + x), ay, 1, 64 - ay); }
         box('#5c6070', hb, 64, 150, 3); box('#c9b48a', hb - 4, 56, 10, 18); box('#c9b48a', hb + 144, 56, 10, 18);
@@ -608,7 +617,9 @@ a{color:inherit}
     let best = 0;
     const loadBest = () => { best = 0; try { best = parseFloat(localStorage.getItem(bestKey(route))) || 0; } catch (e) {} bestEl.textContent = 'BEST ' + best.toFixed(1); };
     const picker = document.getElementById('routes');
-    const drawPicker = () => { picker.innerHTML = routes.map(r => `<button type="button" class="px" data-r="${r.id}" aria-pressed="${r === route}">${esc(r.name)}</button>`).join(''); };
+    const lvlName = document.getElementById('lvlName'), lvlNum = document.getElementById('lvlNum');
+    const drawPicker = () => { picker.innerHTML = routes.map(r => `<button type="button" class="px" data-r="${r.id}" aria-pressed="${r === route}">${esc(r.name)}</button>`).join(''); const i = routes.indexOf(route); lvlName.textContent = route.name; lvlNum.textContent = (i + 1) + ' / ' + routes.length; };
+    const step = (d) => { const i = routes.indexOf(route); pick(routes[(i + d + routes.length) % routes.length].id); };
     const idleMsg = () => { msg.innerHTML = '<div>RIDE ' + esc(route.name) + '<br>YOUR PARTY JOINS AS YOU GO<br>TAP OR PRESS SPACE TO START</div>'; msg.hidden = false; };
     const reset = () => { obs = []; dist = 0; score = 0; speed = 1.7; gap = 90; P.y = GY - P.h; P.vy = 0; joined = 0; shields = 0; dbl = false; jumps = 0; mult = 1; slow = 0; clear = 0; inv = 0; nextBonus = 75; toastT = 0; toastEl.classList.remove('on'); perksText(); };
     const pick = (id) => {
@@ -618,6 +629,11 @@ a{color:inherit}
       scr.setAttribute('aria-label', 'Motorbike runner game, riding ' + r.name.toLowerCase() + '. Press space or tap to jump.');
     };
     picker.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.r); });
+    document.getElementById('lvlPrev').addEventListener('click', () => step(-1));
+    document.getElementById('lvlNext').addEventListener('click', () => step(1));
+    /* phones: zoom in (bigger pixels, narrower road) and keep the screen inside short landscape viewports */
+    const fit = () => { const cw = scr.clientWidth || 320; let s = cw < 560 ? 2 : cw / 320; const vh = typeof innerHeight === 'number' && innerHeight > 0 ? innerHeight : 800; const maxH = Math.max(150, vh - 165); if (s * H > maxH) s = maxH / H; const nw = Math.max(170, Math.min(480, Math.round(cw / s))); if (nw !== W) { W = nw; cv.width = W; obs = obs.filter(o => o.x < W + 40); } };
+    fit(); if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(scr); else if (typeof addEventListener === 'function') addEventListener('resize', fit);
     loadBest(); drawPicker(); idleMsg();
     const jump = () => {
       if (state === 'idle' || state === 'over') { reset(); state = 'run'; msg.hidden = true; return; }
@@ -663,6 +679,7 @@ a{color:inherit}
     requestAnimationFrame(frame);
     scr.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; e.preventDefault(); scr.focus({ preventScroll: true }); jump(); });
     window.addEventListener('keydown', (e) => {
+      if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && document.activeElement === scr && state !== 'run') { e.preventDefault(); step(e.code === 'ArrowLeft' ? -1 : 1); return; }
       if (e.code !== 'Space' && e.code !== 'ArrowUp') return;
       const r = scr.getBoundingClientRect();
       const visible = r.top < innerHeight && r.bottom > 0;
