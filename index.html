@@ -53,7 +53,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2{margin:0;line-height:1.1;text-wrap:balance}
+h3{margin:0;line-height:1.15;text-wrap:pretty}
+section[id]{scroll-margin-top:64px}
+img,svg,canvas{max-width:100%}
 p{margin:0}
 a{color:inherit}
 .px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;letter-spacing:0}
@@ -69,17 +72,19 @@ a{color:inherit}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
 .mark{font-size:13px;text-decoration:none;color:var(--yel)}
 .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px 20px}
-.top nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;opacity:.85}
+.top nav .short{display:none}
+.top nav a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;opacity:.85}
+@media(max-width:600px){.top .wrap{padding:6px 16px}.top nav{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:0}.top nav .full{display:none}.top nav .short{display:inline}.top nav a{font-size:15px}}
 .top nav a:hover,.top nav a:focus-visible{opacity:1;color:var(--yel)}
 </style>
 <header class="top">
   <div class="wrap">
     <nav aria-label="Main">
-      <a href="#quests">Quest log</a>
-      <a href="#side">Side quests</a>
-      <a href="#start">Press start</a>
-      <a href="#bonus">Bonus level</a>
-      <a href="#party">Party</a>
+      <a href="#quests"><span class="full">Quest log</span><span class="short" aria-hidden="true">Quests</span></a>
+      <a href="#side"><span class="full">Side quests</span><span class="short" aria-hidden="true">Side</span></a>
+      <a href="#start"><span class="full">Press start</span><span class="short" aria-hidden="true">Start</span></a>
+      <a href="#bonus"><span class="full">Bonus level</span><span class="short" aria-hidden="true">Bonus</span></a>
+      <a href="#party"><span class="full">Party</span><span class="short" aria-hidden="true">Party</span></a>
     </nav>
   </div>
 </header>
@@ -196,6 +201,8 @@ a{color:inherit}
 .stamps{margin-top:clamp(28px,4vw,44px)}
 .stamps h3{font-size:14px;color:var(--yel);margin-bottom:16px}
 .cities{font-size:16px;line-height:1.8;color:#f3f0ff;max-width:900px;margin:0}
+.cities span{white-space:nowrap}
+.cities span:not(:last-child)::after{content:" ·"}
 @media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -208,7 +215,7 @@ a{color:inherit}
     <div class="tiles" id="tiles"><article class="tile" style="background:var(--sky)"><span class="pct px">100% COMPLETE</span><h3>Two wheels</h3><p>Bicycles, scooters, motorbikes: every weekend one of them gets ridden, usually the silver scrambler. The big one so far: the Indian Himalayas all the way up to Umling La.</p><span class="prog"><i style="width:100%"></i></span></article><article class="tile" style="background:var(--tom)"><span class="pct px">25 / 195 COUNTRIES</span><h3>Travel</h3><p>Twenty-five countries and 40 cities and counting, from Siem Reap and Ladakh to Venice, the US West Coast and the Swiss lakes.</p><span class="prog"><i style="width:13%"></i></span></article><article class="tile" style="background:var(--mint)"><span class="pct px">WORLD DOMINATION: IN PROGRESS</span><h3>Gaming</h3><p>A lifelong armchair general. Chessboards and tabletop mini wars first, then empire building at 2am in StarCraft and Command &amp; Conquer. Took it so seriously I started a gaming company.</p><span class="prog"><i style="width:100%"></i></span></article><article class="tile" style="background:#b9a3ff"><span class="pct px">85% COMPLETE</span><h3>Breaking AI tools</h3><p>If there’s a new model or agent, I’m trying to make it do my admin by the weekend.</p><span class="prog"><i style="width:85%"></i></span></article><article class="tile" style="background:var(--yel)"><span class="pct px">15% COMPLETE</span><h3>Learning Spanish</h3><p>Nivel: muy principiante. Duolingo owl is disappointed but hopeful.</p><span class="prog"><i style="width:15%"></i></span></article><article class="tile" style="background:#ff9ecb"><span class="pct px">BUILD QUEUE: FULL</span><h3>Building things</h3><p>Startups, side projects, and right now a house and a farmhouse. Basically real-time strategy, except the builders don’t respond to hotkeys.</p><span class="prog"><i style="width:60%"></i></span></article></div>
     <div class="stamps">
       <h3 class="px">Cities unlocked</h3>
-      <p class="cities" id="cities">Manila · Tokyo · Taipei · Singapore · Bangkok · Siem Reap · Leh, Ladakh · Sydney · Central Coast · Newcastle · Melbourne · Seattle · San Francisco · Big Sur · Los Angeles · Las Vegas · New York · New Jersey · London · Paris · Barcelona · Madrid · Toledo · Venice · Florence · Milan · Berlin · Geneva · Prague · Kuala Lumpur · Hong Kong · Shanghai · Ho Chi Minh City · Amsterdam · Leiden · Brussels · Dubai · Bali · Jakarta · Macau</p>
+      <p class="cities" id="cities"><span>Manila</span> <span>Tokyo</span> <span>Taipei</span> <span>Singapore</span> <span>Bangkok</span> <span>Siem Reap</span> <span>Leh, Ladakh</span> <span>Sydney</span> <span>Central Coast</span> <span>Newcastle</span> <span>Melbourne</span> <span>Seattle</span> <span>San Francisco</span> <span>Big Sur</span> <span>Los Angeles</span> <span>Las Vegas</span> <span>New York</span> <span>New Jersey</span> <span>London</span> <span>Paris</span> <span>Barcelona</span> <span>Madrid</span> <span>Toledo</span> <span>Venice</span> <span>Florence</span> <span>Milan</span> <span>Berlin</span> <span>Geneva</span> <span>Prague</span> <span>Kuala Lumpur</span> <span>Hong Kong</span> <span>Shanghai</span> <span>Ho Chi Minh City</span> <span>Amsterdam</span> <span>Leiden</span> <span>Brussels</span> <span>Dubai</span> <span>Bali</span> <span>Jakarta</span> <span>Macau</span></p>
     </div>
   </div>
 </section>
@@ -259,6 +266,7 @@ a{color:inherit}
 .msg a{pointer-events:auto;color:#fff}
 .routes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .routes button{font-family:"Press Start 2P",monospace;font-size:10px;min-height:44px;padding:0 14px;border:2px solid #000;border-radius:8px;background:#2a2450;color:#f3f0ff;cursor:pointer;box-shadow:3px 3px 0 #000}
+@media(max-width:600px){.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.routes button:last-child:nth-child(odd){grid-column:1/-1}.routes button{padding:0 8px;font-size:9px}.msg{padding:8px}.msg div{padding:8px 10px;font-size:9px;line-height:1.6}}
 .routes button:hover{background:#3a335e}
 .routes button[aria-pressed="true"]{background:var(--yel);color:#191530}
 .routes button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
@@ -285,7 +293,7 @@ a{color:inherit}
 .party .members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .member{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:20px;box-shadow:5px 5px 0 var(--line);display:flex;flex-direction:column;gap:8px}
 .member .pix{height:112px;display:flex;align-items:flex-end;gap:8px;flex-wrap:nowrap;border-bottom:3px dashed var(--line);padding-bottom:10px;margin-bottom:4px;overflow:hidden}
-.member .pix svg{display:block;flex:none}
+.member .pix svg{display:block;flex:0 1 auto;min-width:0;height:auto;max-height:100%}
 .member .cnt{font-size:12px;color:var(--soft);margin-left:6px;vertical-align:middle}
 .member h3{font-size:21px;font-weight:800}
 .member p{font-size:16px;color:var(--soft)}
@@ -367,7 +375,7 @@ a{color:inherit}
     ['HK','Hong Kong',['Hong Kong']], ['CN','China',['Shanghai']], ['VN','Vietnam',['Ho Chi Minh City']], ['NL','Netherlands',['Amsterdam','Leiden']],
     ['BE','Belgium',['Brussels']], ['AE','UAE',['Dubai']], ['ID','Indonesia',['Bali','Jakarta']], ['MO','Macau',['Macau']]
   ];
-  document.getElementById('cities').textContent = stamps.flatMap(st => st[2]).join(' · ');
+  document.getElementById('cities').innerHTML = stamps.flatMap(st => st[2]).map(c => '<span>' + c + '</span>').join(' ');
   const saves = ['TOKYO', 'LADAKH', 'BARCELONA', 'SIEM REAP', 'BIG SUR', 'AMSTERDAM', 'SHANGHAI', 'VENICE', 'DUBAI', 'SEATTLE', 'GENEVA', 'PRAGUE', 'SYDNEY', 'MANILA'];
   const saveEl = document.querySelector('.save');
   if (saveEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { let si = 0; setInterval(() => { si = (si + 1) % saves.length; saveEl.textContent = 'SAVE POINT: ' + saves[si]; }, 2600); }
