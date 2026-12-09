@@ -1,8 +1,9 @@
 ---
 title: "The main quest: helping Filipino brands find their next market"
-date: 2026-12-10
+date: 2026-12-09
 topics: [marketing, money]
 summary: "With growth slowing at home, more Philippine brands are asking where their next customers will come from. My day job is helping them test new markets, starting with the US, through TikTok Shop."
+draft: true
 ---
 In my [last post](/blog/fall-seven-stand-up-eight/) I wrote about my side quest: building something new in the hours around my day job. This one is about the day job itself. The main quest.
 
