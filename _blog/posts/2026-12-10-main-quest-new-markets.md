@@ -3,7 +3,6 @@ title: "The main quest: helping Filipino brands find their next market"
 date: 2026-12-09
 topics: [marketing, money]
 summary: "With growth slowing at home, more Philippine brands are asking where their next customers will come from. My day job is helping them test new markets, starting with the US, through TikTok Shop."
-draft: true
 ---
 In my [last post](/blog/fall-seven-stand-up-eight/) I wrote about my side quest: building something new in the hours around my day job. This one is about the day job itself. The main quest.
 
@@ -36,6 +35,12 @@ That's where I spend my days at TikTok: helping brands and businesses reach cust
 The US is a big prize for a reason. TikTok Shop's US sales more than doubled in the first half of 2026, according to Momentum Works, and it's the platform's largest single market. More importantly, it's a market where discovery happens in the feed. A small brand with a great product and a good story can be found by the right buyer without a decade of distribution behind it.
 
 Filipino brands already have that story. Our food, our beauty and personal care, our flavours and our creators travel well, and there are millions of Filipino-Americans and curious American shoppers who already go looking for them.
+
+And it goes well beyond the diaspora. Here's a clip that makes the point better than I can. An American creator visiting Manila picks up the most popular Filipino makeup at SM Makati and does a full face with it. Filipino "toasty morena" soft glam, she says, is made for morena and olive skin like hers. She's South Asian, not Filipino, and the products work for her too. The products were made with one specific look, and one specific skin tone, in mind. That focus is exactly what makes them travel.
+
+<figure class="tiktok"><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@monica.raviii/video/7715127864521133343" data-video-id="7715127864521133343" style="max-width:605px;min-width:325px;margin:0 auto"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@monica.raviii/video/7715127864521133343">Watch @monica.raviii on TikTok</a></section></blockquote><script async src="https://www.tiktok.com/embed.js"></script></figure>
+
+That's the opportunity in one video. A lot of what Philippine brands make for Filipino consumers, especially in beauty, is built for warm, olive and morena skin tones. In the US, that's a far bigger audience than Filipino-Americans alone: South Asian, Latina, Southeast Asian and many other shoppers who often find their shades underserved. For many Philippine brands, the addressable market abroad is much wider than they think.
 
 ## The Cross-Border Growth Program
 
