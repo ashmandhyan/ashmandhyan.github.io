@@ -30,6 +30,8 @@ The second one is on you. The first and third are where I can help.
 
 ## Make the market bigger
 
+<figure class="hero-img"><img src="/blog/img/make-the-market-bigger.png" alt="Graphic: a dotted path from a map of the Philippines, the home market, via TikTok Shop to a globe facing the US, the new market" width="1200" height="1000" loading="lazy"></figure>
+
 That's where I spend my days at TikTok: helping brands and businesses reach customers beyond their home market, starting with the biggest prize, the United States, through TikTok Shop. Here at home, that means helping Philippine brands take that step.
 
 The US is a big prize for a reason. TikTok Shop's US sales more than doubled in the first half of 2026, according to Momentum Works, and it's the platform's largest single market. More importantly, it's a market where discovery happens in the feed. A small brand with a great product and a good story can be found by the right buyer without a decade of distribution behind it.
