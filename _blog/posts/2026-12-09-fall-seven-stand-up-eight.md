@@ -68,4 +68,4 @@ I don't know yet which idea will stick. Maybe none of them will, and that's fine
 
 So this is me, getting up.
 
-If you're running your own side quest next to a day job, or thinking about it, I'd love to hear how you're making space for it. Tell me in the comments below, or drop me a line at [newquest@ashmandhyan.com](mailto:newquest@ashmandhyan.com). And if you want to follow along, keep an eye on this blog. I'll share how the side quest goes, wins and wobbles included.
+If you're running your own side quest next to a day job, or thinking about it, I'd love to hear how you're making space for it. Drop me a line at [newquest@ashmandhyan.com](mailto:newquest@ashmandhyan.com). And if you want to follow along, keep an eye on this blog. I'll share how the side quest goes, wins and wobbles included.

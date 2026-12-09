@@ -73,6 +73,6 @@ Some brands find they do just as well abroad as at home. A few find they do bett
 
 If you run a Philippine brand or business and you're thinking about where growth comes from in 2027, I'd like to hear from you. Whether you're ready to sell in the US or just want to know if your brand could travel, I'm happy to start the conversation and explore market entry with you.
 
-Message me on [LinkedIn](https://www.linkedin.com/in/ashmandhyan/) or email [newquest@ashmandhyan.com](mailto:newquest@ashmandhyan.com). Tell me what you sell and where you'd like to sell it.
+Email me at [newquest@ashmandhyan.com](mailto:newquest@ashmandhyan.com). Tell me what you sell and where you'd like to sell it.
 
 And if you're curious what I'm building on the side, that story is in [Fall seven times, stand up eight](/blog/fall-seven-stand-up-eight/).
