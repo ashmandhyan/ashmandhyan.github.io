@@ -1,0 +1,51 @@
+# Blog admin (Sveltia CMS). Sign in with GitHub. Saving a post commits it to the repo,
+# and the "Build and publish site" workflow puts it live in about a minute.
+backend:
+  name: github
+  repo: ashmandhyan/ashmandhyan.github.io
+  branch: main
+  commit_messages:
+    create: "Blog: add {{slug}}"
+    update: "Blog: update {{slug}}"
+    delete: "Blog: delete {{slug}}"
+site_url: https://ashmandhyan.com
+display_url: https://ashmandhyan.com/blog/
+media_folder: blog/img
+public_folder: /blog/img
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Post
+    folder: _blog/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    preview_path: "blog/{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publish date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - name: topics
+        label: Topics
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Marketing, value: marketing }
+          - { label: AI, value: ai }
+          - { label: Motorbikes, value: motorbikes }
+          - { label: Life, value: life }
+          - { label: Business & Money, value: money }
+          - { label: Startups, value: startups }
+      - { name: summary, label: "Summary (for the blog list, Google and LinkedIn previews)", widget: text }
+      - { name: draft, label: "Draft (tick to keep it off the site)", widget: boolean, default: false, required: false }
+      - { name: body, label: Post, widget: markdown }
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Analytics and comments
+        file: _blog/site.json
+        fields:
+          - { name: ga4, label: "Google Analytics measurement ID (G-...)", widget: string, required: false }
+          - { name: disqus, label: "Disqus shortname", widget: string, required: false }
