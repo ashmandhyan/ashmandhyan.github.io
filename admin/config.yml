@@ -47,5 +47,5 @@ collections:
         label: Analytics and comments
         file: _blog/site.json
         fields:
-          - { name: ga4, label: "Google Analytics measurement ID (G-...)", widget: string, required: false }
+          - { name: ga4, label: "Google tag ID (GTM-... or G-...)", widget: string, required: false }
           - { name: disqus, label: "Disqus shortname", widget: string, required: false }
