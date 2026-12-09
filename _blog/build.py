@@ -25,7 +25,12 @@ import markdown, yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, '_blog', 'site.json')))  # {"ga4": "G-...", "disqus": "shortname"}
 GA = CFG.get('ga4', '').strip()
-GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA}");</script>') if GA else ''
+if GA.startswith('GTM-'):  # Google tag container, as Google Analytics now hands it out
+    GA_TAG = f'<script async src="https://www.googletagmanager.com/gtm.js?id={GA}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());</script>'
+elif GA:  # classic G- measurement ID
+    GA_TAG = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA}");</script>'
+else:
+    GA_TAG = ''
 DISQUS = CFG.get('disqus', '').strip()
 SRC = os.path.join(ROOT, '_blog', 'posts')
 OUT = os.path.join(ROOT, 'blog')
