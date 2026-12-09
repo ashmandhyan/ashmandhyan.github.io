@@ -22,7 +22,7 @@ What the posters don't tell you is that some falls hurt a lot more than others.
 
 Tripping on a side project is a scraped knee. Stepping back from a company you started, raised money for and spent three years of your life building is a different kind of fall. That one I felt in my bones.
 
-In 2022 I left TikTok to start MetaverseGo. We built something real, and I'm proud of the team and of what they're still doing with it.
+In 2022 I left TikTok to build my own startup. We built something real, and I'm proud of the team and of what they're still doing.
 
 Startups pivot. They have to. You test, you learn, you redirect, and the companies that survive are usually the ones that changed course fastest. I believe that as much now as I did on day one.
 
