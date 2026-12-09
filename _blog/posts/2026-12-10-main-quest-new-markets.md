@@ -31,15 +31,15 @@ The second one is on you. The first and third are where I can help.
 
 ## Make the market bigger
 
-That's what I spend my days on at TikTok: helping Philippine brands and businesses reach customers beyond the Philippines, starting with the biggest prize, the United States, through TikTok Shop.
+That's where I spend my days at TikTok: helping brands and businesses reach customers beyond their home market, starting with the biggest prize, the United States, through TikTok Shop. Here at home, that means helping Philippine brands take that step.
 
-The US is a big prize for a reason. TikTok Shop's US sales more than doubled in the first half of 2026, according to Momentum Works, and it's the platform's largest single market. More importantly for us, it's a market where discovery happens in the feed. A small brand with a great product and a good story can be found by the right buyer without a decade of distribution behind it.
+The US is a big prize for a reason. TikTok Shop's US sales more than doubled in the first half of 2026, according to Momentum Works, and it's the platform's largest single market. More importantly, it's a market where discovery happens in the feed. A small brand with a great product and a good story can be found by the right buyer without a decade of distribution behind it.
 
 Filipino brands already have that story. Our food, our beauty and personal care, our flavours and our creators travel well, and there are millions of Filipino-Americans and curious American shoppers who already go looking for them.
 
 ## The Cross-Border Growth Program
 
-This is what I run at TikTok: the Cross-Border Growth Program. It helps Philippine and Southeast Asian brands enter the US through TikTok Shop without having to work everything out alone.
+This is what I run at TikTok: the Cross-Border Growth Program. It helps brands from Southeast Asia and beyond enter the US through TikTok Shop without having to work everything out alone.
 
 In practice, that means:
 

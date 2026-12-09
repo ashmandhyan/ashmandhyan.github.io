@@ -1,6 +1,6 @@
 ---
 title: "Fall seven times, stand up eight: starting again without quitting my job"
-date: 2026-12-09
+date: 2026-12-02
 topics: [life, money]
 summary: "Some falls hurt more than others. After stepping back from my startup, I'm starting again, this time as a 5-to-9 side quest while keeping my 9-to-5."
 ---
