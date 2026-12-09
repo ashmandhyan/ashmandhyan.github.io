@@ -187,6 +187,15 @@ def hero(p):
     cap = f'<figcaption>{esc(p["caption"])}</figcaption>' if p['caption'] else ''
     return f'<figure class="hero-img"><img src="{esc(p["image"])}" alt="{esc(p["image_alt"])}" width="1600" height="1200" loading="eager">{cap}</figure>'
 
+def prevnext(p, posts):
+    i = posts.index(p)
+    older = posts[i + 1] if i + 1 < len(posts) else None   # posts are newest first
+    newer = posts[i - 1] if i > 0 else None
+    if not (older or newer): return ''
+    cell = lambda o, cls, label: (f'<a class="pn {cls}" href="/blog/{o["slug"]}/"><span class="px">{label}</span><b>{esc(o["title"])}</b></a>'
+                                  if o else '<span class="pn empty"></span>')
+    return f'<nav class="prevnext" aria-label="More posts">{cell(older, "prev", "◀ PREVIOUS")}{cell(newer, "next", "NEXT ▶")}</nav>'
+
 def comments(p, url):
     if not DISQUS: return ''
     return (f'<section class="comments" id="comments"><h2 class="px">COMMENTS</h2><p class="c-note">Sign in with Google, Facebook or X to join the conversation.</p>'
@@ -221,6 +230,7 @@ def post_page(p, posts):
   {hero(p)}
   <div class="prose">{p['body']}</div>
   <div class="share end" aria-label="Share this post"><span class="px">SHARE THE LOOT</span>{share}</div>
+  {prevnext(p, posts)}
   <div class="author">
     <a href="/" class="author-logo" aria-hidden="true" tabindex="-1">{LOGO_REUSE}</a>
     <div><p><b>Ash Mandhyan</b> helps big brands grow on TikTok. Before that: Facebook, Lazada and two startups of his own. Off the clock he rides, games and breaks AI tools.</p>
