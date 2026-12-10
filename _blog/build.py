@@ -187,13 +187,13 @@ def listing(posts, shown, heading, intro, current=None):
 </div></section>
 <section class="band list"><div class="wrap"><ul class="posts">{items}</ul></div></section>'''
 
-# Sends contact and share clicks to Google Tag Manager's dataLayer (event names: contact_email_click,
-# contact_email_copy, share_click), and loads TikTok embeds only when they scroll near view, so phones open the page faster.
-TRACK_JS = """<script>(function(){var dl=window.dataLayer=window.dataLayer||[];
+# Sends contact and share clicks to Google Analytics as events (contact_email_click,
+# contact_email_copy, share_click; parameters click_location, share_network), and loads TikTok embeds only when they scroll near view, so phones open the page faster.
+TRACK_JS = """<script>(function(){var dl=window.dataLayer=window.dataLayer||[];var ev=function(n,p){if(window.gtag)gtag('event',n,p);else dl.push(['event',n,p]);};
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(h.indexOf('mailto:')===0)dl.push({event:'contact_email_click',click_location:location.pathname});
-else if(a.classList.contains('copy')&&a.dataset.email)dl.push({event:'contact_email_copy',click_location:location.pathname});
-else if(a.classList.contains('sh'))dl.push({event:'share_click',share_network:(a.querySelector('span')||a).textContent.trim(),click_location:location.pathname});});
+if(h.indexOf('mailto:')===0)ev('contact_email_click',{click_location:location.pathname});
+else if(a.classList.contains('copy')&&a.dataset.email)ev('contact_email_copy',{click_location:location.pathname});
+else if(a.classList.contains('sh'))ev('share_click',{share_network:(a.querySelector('span')||a).textContent.trim(),click_location:location.pathname});});
 var t=document.querySelector('.tiktok-embed');if(t){var go=function(){if(go.d)return;go.d=1;var s=document.createElement('script');s.src='https://www.tiktok.com/embed.js';s.async=true;document.body.appendChild(s);};
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){o.disconnect();go();}},{rootMargin:'600px'});o.observe(t);}else go();}})();</script>"""
 
