@@ -49,3 +49,4 @@ collections:
         fields:
           - { name: ga4, label: "Google tag ID (GTM-... or G-...)", widget: string, required: false }
           - { name: disqus, label: "Disqus shortname", widget: string, required: false }
+          - { name: substack, label: "Substack name (the part before .substack.com)", widget: string, required: false }
