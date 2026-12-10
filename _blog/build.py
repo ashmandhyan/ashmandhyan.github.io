@@ -32,6 +32,10 @@ elif GA:  # classic G- measurement ID
 else:
     GA_TAG = ''
 DISQUS = CFG.get('disqus', '').strip()
+SUBSTACK = re.sub(r'^https?://|\.substack\.com.*$', '', CFG.get('substack', '').strip())  # e.g. "ashmandhyan" for ashmandhyan.substack.com
+SUBSCRIBE = (f'<aside class="subscribe" id="subscribe"><p class="px">SAVE YOUR PROGRESS</p><h2>Get the next post by email</h2>'
+             f'<p>Marketing, AI, motorbikes, startups and life. No spam, unsubscribe anytime.</p>'
+             f'<iframe src="https://{SUBSTACK}.substack.com/embed" title="Subscribe to Ash Mandhyan on Substack" loading="lazy" frameborder="0" scrolling="no"></iframe></aside>') if SUBSTACK else ''
 SRC = os.path.join(ROOT, '_blog', 'posts')
 OUT = os.path.join(ROOT, 'blog')
 SITE = 'https://ashmandhyan.com'
@@ -68,10 +72,11 @@ def parse(path):
     words = len(re.findall(r'\w+', body_md))
     body = markdown.markdown(body_md, extensions=['extra', 'sane_lists', 'smarty'])
     body = re.sub(r'<a href="(https?://)', r'<a rel="noopener" target="_blank" href="\1', body)
+    body = re.sub(r'<script async src="https://www\.tiktok\.com/embed\.js"></script>', '', body)  # loaded lazily by TRACK_JS
     return dict(title=str(meta['title']), date=date, topics=topics,
                 summary=str(meta['summary']), slug=slug, body=body, words=words,
                 mins=max(1, math.ceil(words / 220)), draft=meta.get('draft') in (True, 'true', 'True'),
-                sample=base.startswith('sample-'), image=meta.get('image') or None, image_alt=str(meta.get('image_alt') or ''), caption=str(meta.get('image_caption') or ''))
+                sample=base.startswith('sample-'), image=meta.get('image') or None, image_alt=str(meta.get('image_alt') or ''), caption=str(meta.get('image_caption') or ''), card_title=meta.get('card_title'))
 
 def fmt(d): return f'{d.day} {d.strftime("%b %Y")}'
 
@@ -87,11 +92,17 @@ def chip(t, current=None, count=None, link=True):
     inner = f'<i style="background:{col}"></i>{esc(label)}{cnt}'
     return f'<a class="chip" href="/blog/topic/{tid}/"{cur}>{inner}</a>' if link else f'<span class="chip">{inner}</span>'
 
-def page(title, desc, path, body, og_image=None, og_type='website', jsonld=None, noindex=False):
+def page(title, desc, path, body, og_image=None, og_type='website', jsonld=None, noindex=False, share_title=None, article=None):
     url = SITE + path
     img = og_image or SITE + '/og.png'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''
     robots = 'noindex, follow' if noindex else 'index, follow, max-image-preview:large'
+    st = share_title or title
+    art = ''
+    if article:  # tells LinkedIn, Google and others this is a dated article by Ash
+        art = (f'<meta name="author" content="Ash Mandhyan">\n<meta property="article:published_time" content="{article["date"].isoformat()}T09:00:00+08:00">\n'
+               f'<meta property="article:author" content="https://www.linkedin.com/in/ashmandhyan/">\n<meta property="article:section" content="{esc(TOPIC[article["topics"][0]][1])}">\n'
+               + ''.join(f'<meta property="article:tag" content="{esc(TOPIC[t][1])}">\n' for t in article['topics']))
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -106,14 +117,15 @@ def page(title, desc, path, body, og_image=None, og_type='website', jsonld=None,
 <link rel="alternate" type="application/rss+xml" title="Ash Mandhyan's blog" href="/blog/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Ash Mandhyan">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(st)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
+<meta property="og:image:alt" content="{esc(st)}">
+{art}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(st)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{img}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +156,7 @@ def page(title, desc, path, body, og_image=None, og_type='website', jsonld=None,
     <span class="links"><a href="/blog/feed.xml">RSS</a><a href="/">Back to title screen</a></span>
   </div>
 </footer>
+{TRACK_JS}
 </body>
 </html>
 '''
@@ -173,6 +186,16 @@ def listing(posts, shown, heading, intro, current=None):
   {filters(posts, current)}
 </div></section>
 <section class="band list"><div class="wrap"><ul class="posts">{items}</ul></div></section>'''
+
+# Sends contact and share clicks to Google Tag Manager's dataLayer (event names: contact_email_click,
+# contact_email_copy, share_click), and loads TikTok embeds only when they scroll near view, so phones open the page faster.
+TRACK_JS = """<script>(function(){var dl=window.dataLayer=window.dataLayer||[];
+document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('mailto:')===0)dl.push({event:'contact_email_click',click_location:location.pathname});
+else if(a.classList.contains('copy')&&a.dataset.email)dl.push({event:'contact_email_copy',click_location:location.pathname});
+else if(a.classList.contains('sh'))dl.push({event:'share_click',share_network:(a.querySelector('span')||a).textContent.trim(),click_location:location.pathname});});
+var t=document.querySelector('.tiktok-embed');if(t){var go=function(){if(go.d)return;go.d=1;var s=document.createElement('script');s.src='https://www.tiktok.com/embed.js';s.async=true;document.body.appendChild(s);};
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){o.disconnect();go();}},{rootMargin:'600px'});o.observe(t);}else go();}})();</script>"""
 
 SHARE_ICONS = {
     'linkedin': '<path d="M4 3h3v3H4zM4 8h3v9H4zM9 8h3v1.3c.6-.9 1.7-1.6 3-1.6 2.3 0 3 1.4 3 3.8V17h-3v-5c0-1-.3-1.7-1.3-1.7S12 11 12 12v5H9z"/>',
@@ -206,9 +229,10 @@ def comments(p, url):
 def post_page(p, posts):
     url = f'{SITE}/blog/{p["slug"]}/'
     q = lambda s: re.sub(r'[^A-Za-z0-9_.~-]', lambda m: ''.join(f'%{b:02X}' for b in m.group(0).encode()), s)
-    share = (f'<a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url={q(url)}" target="_blank" rel="noopener">{icon("linkedin")}<span>LinkedIn</span></a>'
-             f'<a class="sh" href="https://x.com/intent/post?url={q(url)}&amp;text={q(p["title"])}" target="_blank" rel="noopener">{icon("x")}<span>X</span></a>'
-             f'<a class="sh" href="https://wa.me/?text={q(p["title"] + " " + url)}" target="_blank" rel="noopener">{icon("whatsapp")}<span>WhatsApp</span></a>'
+    tag = lambda src: q(url + f'?utm_source={src}&utm_medium=social&utm_campaign=share')
+    share = (f'<a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url={tag("linkedin")}" target="_blank" rel="noopener">{icon("linkedin")}<span>LinkedIn</span></a>'
+             f'<a class="sh" href="https://x.com/intent/post?url={tag("x")}&amp;text={q(p["title"])}" target="_blank" rel="noopener">{icon("x")}<span>X</span></a>'
+             f'<a class="sh" href="https://wa.me/?text={q(p["title"] + " " + url + "?utm_source=whatsapp&utm_medium=social&utm_campaign=share")}" target="_blank" rel="noopener">{icon("whatsapp")}<span>WhatsApp</span></a>'
              f'<button class="sh copy" type="button" data-url="{url}">{icon("copy")}<span>Copy link</span></button>')
     related = [o for o in posts if o is not p and set(o['topics']) & set(p['topics'])][:3]
     rel_html = ''
@@ -236,51 +260,64 @@ def post_page(p, posts):
     <div><p><b>Ash Mandhyan</b> helps big brands grow on TikTok. Before that: Facebook, Lazada and two startups of his own. Off the clock he rides, games and breaks AI tools.</p>
     <p class="links"><a href="/">About me</a><a href="https://www.linkedin.com/in/ashmandhyan/" rel="me noopener" target="_blank">LinkedIn</a><a href="mailto:newquest@ashmandhyan.com">newquest@ashmandhyan.com</a></p></div>
   </div>
+  {SUBSCRIBE}
   {comments(p, url)}
   {rel_html}
 </div></article>
 <script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{{const s=b.querySelector('span');try{{await navigator.clipboard.writeText(b.dataset.url);s.textContent='Copied!'}}catch(e){{s.textContent=b.dataset.url}}setTimeout(()=>s.textContent='Copy link',2500)}}));</script>'''
-    return page(f'{p["title"]} · Ash Mandhyan', p['summary'], f'/blog/{p["slug"]}/', body, og_image=img, og_type='article', jsonld=ld)
+    return page(f'{p["title"]} · Ash Mandhyan', p['summary'], f'/blog/{p["slug"]}/', body, og_image=img, og_type='article', jsonld=ld, share_title=p['title'], article=p)
 
 # ---------- share images ----------
 def og_image(p, path):
+    """Share card for LinkedIn, X and WhatsApp: big headline on the site's yellow, Ash's pixel character on the right.
+    Optional front matter `card_title` sets a shorter, punchier headline for the card only."""
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1200, 630
-    im = Image.new('RGB', (W, H), '#191530'); d = ImageDraw.Draw(im)
-    d.rectangle([24, 24, W - 25, H - 25], outline='#8a7a3a', width=4)
-    grid = json.load(open(os.path.join(ROOT, '_blog', 'logo_grid.json')))
-    s = 7
-    for y, row in enumerate(grid):
-        for x, c in enumerate(row):
-            if c == '#':
-                d.rectangle([72 + (x + 1) * s, 72 + (y + 1) * s, 72 + (x + 2) * s - 1, 72 + (y + 2) * s - 1], fill='#ff5a36')
-    for y, row in enumerate(grid):
-        for x, c in enumerate(row):
-            if c == '#':
-                d.rectangle([72 + x * s, 72 + y * s, 72 + (x + 1) * s - 1, 72 + (y + 1) * s - 1], fill='#ffcf3f')
+    INK, YEL, TOM = '#191530', '#ffcf3f', '#ff5a36'
+    im = Image.new('RGB', (W, H), YEL); d = ImageDraw.Draw(im)
     fdir = next(d for d in ('/usr/share/fonts/opentype/inter/', '/usr/share/fonts/truetype/inter/') if os.path.isdir(d))
     title_font = lambda n: ImageFont.truetype(fdir + 'InterDisplay-Black.otf' if os.path.exists(fdir + 'InterDisplay-Black.otf') else fdir + 'Inter-Black.otf', n)
-    small = ImageFont.truetype(fdir + 'Inter-SemiBold.otf', 30)
-    size = 76
+    small = ImageFont.truetype(fdir + 'Inter-Bold.otf', 28)
+    # right-hand panel with the character, like the homepage hero
+    px0, py0, px1, py1 = 812, 48, W - 48, H - 48
+    d.rounded_rectangle([px0 + 10, py0 + 10, px1 + 10, py1 + 10], 26, fill=INK)          # hard shadow
+    d.rounded_rectangle([px0, py0, px1, py1], 26, fill='#2a2450', outline=INK, width=6)
+    d.rectangle([px0 + 6, py1 - 120, px1 - 6, py1 - 6], fill='#33d6a6')                   # ground
+    d.rectangle([px0 + 6, py1 - 126, px1 - 6, py1 - 120], fill=INK)
+    sp = json.load(open(os.path.join(ROOT, '_blog', 'ash_sprite.json')))
+    s = 17; sw = len(sp['map'][0]) * s; sh = len(sp['map']) * s
+    ox = (px0 + px1) // 2 - sw // 2; oy = py1 - 120 - sh + 6
+    for y, row in enumerate(sp['map']):
+        for x, c in enumerate(row):
+            if c in sp['pal']: d.rectangle([ox + x * s, oy + y * s, ox + (x + 1) * s - 1, oy + (y + 1) * s - 1], fill=sp['pal'][c])
+    for cx, cy in ((px0 + 52, py0 + 70), (px1 - 70, py0 + 120), (px0 + 70, py0 + 190)):         # coins
+        d.rectangle([cx, cy, cx + 22, cy + 22], fill=YEL); d.rectangle([cx + 8, cy + 4, cx + 13, cy + 17], fill='#d9a91f')
+    # kicker
+    kick = 'ASH MANDHYAN · BLOG'
+    kw = d.textlength(kick, font=small)
+    d.rounded_rectangle([64, 64, 64 + kw + 36, 112], 10, fill=INK); d.text((82, 72), kick, font=small, fill=YEL)
+    # headline: as big as fits in four lines
+    text = str(p.get('card_title') or p['title'])
+    maxw = px0 - 64 - 56
+    size = 84
     while True:
         f = title_font(size); lines = []; cur = ''
-        for w in p['title'].split():
+        for w in text.split():
             t = (cur + ' ' + w).strip()
-            if d.textlength(t, font=f) <= W - 160: cur = t
+            if d.textlength(t, font=f) <= maxw: cur = t
             else: lines.append(cur); cur = w
         lines.append(cur)
-        if len(lines) <= 3 or size <= 48: break
-        size -= 6
-    y = 210 + (3 - len(lines)) * size // 2
+        if (len(lines) <= 4 and len(lines) * size * 1.08 <= 380) or size <= 44: break
+        size -= 4
+    y = 140 + (380 - int(len(lines) * size * 1.08)) // 2
     for ln in lines:
-        d.text((80, y), ln, font=f, fill='#f3f0ff'); y += int(size * 1.15)
-    x = 80
-    for t in p['topics']:
+        d.text((64, y), ln, font=f, fill=INK); y += int(size * 1.08)
+    # footer: byline + topics
+    x = 64
+    for t in p['topics'][:2]:
         _, label, col, _ = TOPIC[t]
-        tw = d.textlength(label, font=small)
-        d.rectangle([x, 520, x + 18, 538], fill=col); d.text((x + 30, 512), label, font=small, fill='#bdb7dc'); x += tw + 70
-    d.text((W - 80 - d.textlength('ashmandhyan.com/blog', font=small), 512), 'ashmandhyan.com/blog', font=small, fill='#ffcf3f')
-    im.quantize(64).save(path, optimize=True)
+        d.rectangle([x, 548, x + 16, 564], fill=col, outline=INK, width=2); d.text((x + 26, 540), label, font=small, fill='#57526f'); x += d.textlength(label, font=small) + 60
+    im.quantize(96).save(path, optimize=True)
 
 # ---------- build ----------
 def build():
@@ -328,6 +365,10 @@ def build():
         s = s[:s.index(a) + len(a)] + strip + s[s.index(b):]
     a, b = '<!--GA-->', '<!--/GA-->'
     if a in s: s = s[:s.index(a) + len(a)] + GA_TAG + s[s.index(b):]
+    a, b = '<!--SUBSCRIBE-->', '<!--/SUBSCRIBE-->'
+    if a in s: s = s[:s.index(a) + len(a)] + (f'<section class="band"><div class="wrap narrow">{SUBSCRIBE}</div></section>' if SUBSCRIBE else '') + s[s.index(b):]
+    a, b = '<!--TRACK-->', '<!--/TRACK-->'
+    if a in s: s = s[:s.index(a) + len(a)] + TRACK_JS + s[s.index(b):]
     a, b = '<!--BLOG-NAV-->', '<!--/BLOG-NAV-->'
     if a in s:
         nav = '<a href="/blog/"><span class="full">Blog</span><span class="short" aria-hidden="true">Blog</span></a>' if posts else ''
