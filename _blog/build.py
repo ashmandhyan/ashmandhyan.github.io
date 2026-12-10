@@ -239,7 +239,7 @@ def post_page(p, posts):
     if related:
         rel_html = '<aside class="related"><h2 class="px">NEXT QUEST</h2><ul class="posts">' + ''.join(card(o) for o in related) + '</ul></aside>'
     chips = ''.join(chip(t) for t in p['topics'])
-    img = f'{SITE}/blog/og/{p["slug"]}.png'
+    img = f'{SITE}/blog/og/{p["slug"]}.png?v={CARD_V}'  # bump CARD_V when the card design changes, so LinkedIn fetches the new image
     ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['summary'],
           'datePublished': p['date'].isoformat(), 'mainEntityOfPage': url, 'url': url, 'image': img,
           'wordCount': p['words'], 'keywords': [TOPIC[t][1] for t in p['topics']], 'inLanguage': 'en',
@@ -268,6 +268,8 @@ def post_page(p, posts):
     return page(f'{p["title"]} · Ash Mandhyan', p['summary'], f'/blog/{p["slug"]}/', body, og_image=img, og_type='article', jsonld=ld, share_title=p['title'], article=p)
 
 # ---------- share images ----------
+CARD_V = '2'
+
 def og_image(p, path):
     """Share card for LinkedIn, X and WhatsApp: big headline on the site's yellow, Ash's pixel character on the right.
     Optional front matter `card_title` sets a shorter, punchier headline for the card only."""
