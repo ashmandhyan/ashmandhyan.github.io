@@ -1,7 +1,7 @@
 ---
 title: "Fall seven times, stand up eight: starting again without quitting my job"
 date: 2026-12-02
-topics: [life, money]
+topics: [life, money, startups]
 summary: "Some falls hurt more than others. After stepping back from my startup, I'm starting again, this time as a 5-to-9 side quest while keeping my 9-to-5."
 ---
 We've hit the last month of 2026. One habit I picked up during my time at Meta has stuck with me: when the year starts winding down, look back before you plan forward. Review what happened, honestly, and then decide what comes next.
