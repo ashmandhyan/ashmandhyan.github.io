@@ -82,4 +82,6 @@ A plan you revisit is a direction. A plan you can't revisit is a cage.
 
 We haven't picked, and that's the point. What's changed is that I'm not drifting down one path by default because of something I decided a year ago. Whatever we choose, we'll choose it together, and we'll look at it again in a few months.
 
+It's the same habit I wrote about earlier this month in [Fall seven times, stand up eight](/blog/fall-seven-stand-up-eight/): get back up, look at where you are, adjust, and keep moving.
+
 If you try this over the break, I'd love to hear how it went, especially if one of your options surprised you.
