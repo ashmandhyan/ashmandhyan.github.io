@@ -2,7 +2,7 @@
 title: "Don't plan one future. Plan a few."
 date: 2026-12-27
 topics: [life, startups]
-summary: "Year-end planning usually locks in a single destination. I've reached a few of mine and found they weren't what I pictured. This year Ana and I are doing it differently: a few directions, time to let them sit, and a habit of coming back to recalibrate."
+summary: "Year-end planning usually locks in a single destination. I've reached a few of mine and found they weren't what I pictured. This year my wife and I are doing it differently: a few directions, time to let them sit, and a habit of coming back to recalibrate."
 slug: a-few-futures
 ---
 The end of the year has its own kind of chaos. Resolutions get written and half are gone by February. People start things, stop things and quietly update their CVs. Everyone feels the pull to reinvent something, and most of that energy ends up in a list rather than a plan.
@@ -42,9 +42,11 @@ Every one is a trade-off. Staying put isn't the safe choice. Its costs are just 
 
 ## Why this isn't a solo exercise
 
-Today Ana and I got to spend some time on this. Nothing fleshed out, no spreadsheet. Just the two of us looking at what the next few years could look like and saying the options out loud.
+Today my wife and I got to spend some time on this. Nothing fleshed out, no spreadsheet. Just the two of us looking at what the next few years could look like and saying the options out loud.
 
 It's harder than it sounds. When you're a couple, it isn't one person planning a future. It's two people, each with their own picture, trying to make one future that works for both. Marrying two separate plans together is not easy. And every direction touches the people at home: where we live, how much time I'm around, how much risk we carry, what the kids grow up seeing.
+
+And it isn't only the two of you. You start planning for the people you're responsible for. Every branch shapes our kids' lives too: where they grow up, the schools and friends they have, the opportunities in front of them, and the options they're left with when it's their turn to choose. A decision we make for ourselves quietly widens or narrows theirs.
 
 Honestly, it's exhausting. The moment you say your plan out loud, it's open to criticism. The other person points out gaps in how you pictured it, or things it needs that you never thought about. A lot of the excitement drains out, and the obstacles become far more visible than they ever are in a plan you make alone, which tends to be completely optimistic.
 
