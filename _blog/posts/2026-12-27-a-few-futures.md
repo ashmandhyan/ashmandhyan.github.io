@@ -2,10 +2,10 @@
 title: "Right on plan, wrong destination: why I stopped planning just one future"
 date: 2026-12-27
 topics: [life, startups]
-summary: "Year-end planning usually locks in a single destination. I've reached a few of mine and found they looked different up close than I'd imagined. This year my wife and I are doing it differently: a few directions, time to let them sit, and a habit of coming back to recalibrate."
+summary: "Skip the single New Year's resolution. A goal-setting approach for couples and families: plan a few futures, weigh the trade-offs, and recalibrate as life gets clearer."
 slug: a-few-futures
 ---
-The end of the year has its own kind of chaos. Resolutions get written and half are gone by February. People start things, stop things and quietly update their CVs. Everyone feels the pull to reinvent something, and most of that energy ends up in a list rather than a plan.
+The end of the year has its own kind of chaos. New Year's resolutions get written and half are gone by February. People start things, stop things and quietly update their CVs. Everyone feels the pull to reinvent something, and most of that energy ends up in a list rather than a plan.
 
 When I was at Meta, I was taught a year-end exercise called the Bold Vision, from a coaching firm called Fast Forward Group. You picture yourself twelve months from now and write, as if it has already happened, what you're known for, what you achieved, how you grew and how your relationships feel. Then you work backwards and execute. I've done it a few times since, and I've seen results.
 
@@ -21,17 +21,17 @@ What nobody puts in the planning template is the check-in. Halfway there, almost
 
 ## Every road you take closes another
 
-There's an old Nicolas Cage film, The Family Man. He plays Jack Campbell, a Wall Street dealmaker with the penthouse, the car and the career he chose years earlier, when he got on a plane to London and left his college girlfriend at the airport. One Christmas he wakes up in the other version of his life: married to her, two kids, a house in New Jersey, working at his father-in-law's tire shop.
+There's an old Nicolas Cage film, [The Family Man](https://www.imdb.com/title/tt0218967/) (2000). He plays Jack Campbell, a Wall Street dealmaker with the penthouse, the car and the career he chose years earlier, when he got on a plane to London and left his college girlfriend at the airport. One Christmas he wakes up in the other version of his life: married to her, two kids, a house in New Jersey, working at his father-in-law's tire shop.
 
 What stays with me isn't which life is better. It's that both were real, and choosing one quietly killed the other. He didn't fail at the family life. He never got to live it, because he'd built the other one so well.
 
 That's what a single vision hides. Every future you commit to closes doors behind it, and the harder you push down one path, the fewer of the others are still there when you look up. Most of us never get the Christmas morning that shows us the alternate version. So you have to look at the options yourself, before you've already chosen.
 
-## Give yourself options
+## Give yourself options: plan a few futures
 
 So my recommendation is to keep imagining a future state, but stop locking in just one. Look forward one to five years and lay out a few directions you could realistically take. There's no magic number. Two is fine. Four is fine. What matters is that you're choosing between real options instead of defaulting to the one you're already on.
 
-![From today, the road splits into up to four directions, each solid up close and dotted further out, with a revisit-and-recalibrate checkpoint along the way](/assets/blog/a-few-futures.png)
+![Goal-setting diagram: from today, three choices; one chosen together, two traded off, with checkpoints to revisit and recalibrate at years 1, 2, 3 and 5](/assets/blog/a-few-futures.png)
 
 They usually look something like this:
 
