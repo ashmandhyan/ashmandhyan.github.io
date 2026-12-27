@@ -1,5 +1,5 @@
 ---
-title: "Right on plan, wrong destination: why I stopped planning just one future"
+title: "Don't just plan your next step. See where each choice could take you."
 date: 2026-12-27
 topics: [life, startups]
 summary: "Skip the single New Year's resolution. A goal-setting approach for couples and families: plan a few futures, weigh the trade-offs, and recalibrate as life gets clearer."
