@@ -1,8 +1,8 @@
 ---
-title: "Don't plan one future. Plan a few."
+title: "Right on plan, wrong destination: why I stopped planning just one future"
 date: 2026-12-27
 topics: [life, startups]
-summary: "Year-end planning usually locks in a single destination. I've reached a few of mine and found they weren't what I pictured. This year my wife and I are doing it differently: a few directions, time to let them sit, and a habit of coming back to recalibrate."
+summary: "Year-end planning usually locks in a single destination. I've reached a few of mine and found they looked different up close than I'd imagined. This year my wife and I are doing it differently: a few directions, time to let them sit, and a habit of coming back to recalibrate."
 slug: a-few-futures
 ---
 The end of the year has its own kind of chaos. Resolutions get written and half are gone by February. People start things, stop things and quietly update their CVs. Everyone feels the pull to reinvent something, and most of that energy ends up in a list rather than a plan.
@@ -11,13 +11,13 @@ When I was at Meta, I was taught a year-end exercise called the Bold Vision, fro
 
 It works. That's the problem.
 
-## Right on plan, wrong destination
+## It looks different up close
 
 I've achieved linear goals. More than once I've hurried and pushed down a single path to get there: get the role, hit the promotion, start the company. Some of those plans ran over two or three years.
 
 Not every one of them landed. I've fallen a few times, and wrote about getting back up in [Fall seven times, stand up eight](/blog/fall-seven-stand-up-eight/). That part is okay. The harder lesson came from the plans that did work.
 
-What nobody puts in the planning template is the check-in. Halfway there, almost there, sometimes all the way there, you rarely stop to ask whether it's still where you want to go. That's been the plan, so you execute. Then you arrive and realize the destination isn't everything you imagined. The title feels smaller from the inside. The business works, but not the way you wanted. Somewhere along the way the plan stopped being a choice and became a contract with your past self, a decision made twelve months ago or longer that you kept honoring because it was the plan.
+What nobody puts in the planning template is the check-in. Halfway there, almost there, sometimes all the way there, you rarely stop to ask whether it's still where you want to go. That's been the plan, so you execute. Then you get there, and it turns out it looks different than you imagined. The title feels smaller from the inside. The business works, but not the way you wanted. Somewhere along the way the plan stopped being a choice and became a contract with your past self, a decision made twelve months ago or longer that you kept honoring because it was the plan.
 
 ## Every road you take closes another
 
