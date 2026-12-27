@@ -15,6 +15,8 @@ It works. That's the problem.
 
 I've achieved linear goals. More than once I've hurried and pushed down a single path to get there: get the role, hit the promotion, start the company. Some of those plans ran over two or three years.
 
+Not every one of them landed. I've fallen a few times, and wrote about getting back up in [Fall seven times, stand up eight](/blog/fall-seven-stand-up-eight/). That part is okay. The harder lesson came from the plans that did work.
+
 What nobody puts in the planning template is the check-in. Halfway there, almost there, sometimes all the way there, you rarely stop to ask whether it's still where you want to go. That's been the plan, so you execute. Then you arrive and realize the destination isn't everything you imagined. The title feels smaller from the inside. The business works, but not the way you wanted. Somewhere along the way the plan stopped being a choice and became a contract with your past self, a decision made twelve months ago or longer that you kept honoring because it was the plan.
 
 ## Every road you take closes another
@@ -81,7 +83,5 @@ A plan you revisit is a direction. A plan you can't revisit is a cage.
 ## Where we've landed so far
 
 We haven't picked, and that's the point. What's changed is that I'm not drifting down one path by default because of something I decided a year ago. Whatever we choose, we'll choose it together, and we'll look at it again in a few months.
-
-It's the same habit I wrote about earlier this month in [Fall seven times, stand up eight](/blog/fall-seven-stand-up-eight/): get back up, look at where you are, adjust, and keep moving.
 
 If you try this over the break, I'd love to hear how it went, especially if one of your options surprised you.
