@@ -49,6 +49,8 @@ When it's time to choose, a few questions help:
 - **Can it be undone?** A move you can reverse in a year is a different decision from one you can't. Spend your time and worry on the ones you can't.
 - **Who carries the cost?** If the trade-off lands on your partner or your kids, they should have a say in it.
 
+Writing the futures out also changes how the trade-offs feel. We're often afraid of what we'd give up now: the salary, the title, the city, the comfort. Up close it looks huge. But once it's clear what you're getting in return, even if that's years away, giving it up stops being a leap of faith. It becomes a rational, calculated decision.
+
 You won't keep every door open, and that isn't the goal. The goal is to close them on purpose.
 
 ## Why this isn't a solo exercise
