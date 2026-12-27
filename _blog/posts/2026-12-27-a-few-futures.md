@@ -40,6 +40,17 @@ They usually look something like this:
 
 Every one is a trade-off. Staying put isn't the safe choice. Its costs are just quieter.
 
+## Choosing the future you take
+
+When it's time to choose, a few questions help:
+
+- **What does this option give up?** Choosing one future usually means giving up another, sometimes for good. Say out loud what you're letting go of, so you understand the trade-off you're making instead of discovering it five years later.
+- **What does it keep open?** Some decisions close doors. Others still leave you room to change course down the line. When two options feel close, lean toward the one that keeps more of your future options alive.
+- **Can it be undone?** A move you can reverse in a year is a different decision from one you can't. Spend your time and worry on the ones you can't.
+- **Who carries the cost?** If the trade-off lands on your partner or your kids, they should have a say in it.
+
+You won't keep every door open, and that isn't the goal. The goal is to close them on purpose.
+
 ## Why this isn't a solo exercise
 
 Today my wife and I got to spend some time on this. Nothing fleshed out, no spreadsheet. Just the two of us looking at what the next few years could look like and saying the options out loud.
